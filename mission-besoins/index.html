@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Mission Besoins — 1MCV apprentis</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23be185d'/><path d='M8 9h16v10H16l-5 5v-5H8z' fill='white'/></svg>">
+<style>
+:root{--rose:#be185d;--rosel:#fdf2f8;--red:#dc2626;--redl:#fef2f2;--blue:#2563eb;--bluel:#eff6ff;--navy:#1e3a8a;--ok:#15803d;--okl:#dcfce7;--ko:#b91c1c;--kol:#fee2e2;--amb:#b45309;--ambl:#fffbeb;--ink:#1e293b;--mut:#526077;--line:#cbd5e1;--bg:#f4f6fa}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color-scheme:light}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default}
+h1,h2,h3,h4,p{margin:0}h1,h2,h3{line-height:1.25;text-wrap:balance}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:11px 20px;font-weight:700;min-height:46px}.btn:hover:not(:disabled){background:#172e6e}.btn:disabled{background:#94a3b8}
+.b2{background:#fff;color:var(--navy);border:1.5px solid var(--navy);padding:6px 14px;min-height:40px}.b2:hover:not(:disabled){background:var(--bluel)}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--rosel)}
+.lc{background:#fff;border:2px solid var(--rose);border-radius:16px;max-width:760px;width:100%;overflow:hidden}
+.lc header{background:var(--rose);color:#fff;padding:22px 28px}.lc header h1{font-size:30px}.lc .in{padding:22px 28px 26px;display:grid;gap:16px}
+.fr{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;list-style:none;margin:0;padding:0}.fr li{border:1px solid var(--line);border-radius:7px;text-align:center;font-size:11.5px;line-height:1.25;padding:5px 2px;color:var(--navy);overflow-wrap:anywhere;hyphens:auto}.fr b{display:block;font-size:15px}.fr .on{background:var(--rose);border-color:var(--rose);color:#fff;font-weight:700}
+.lc form{display:grid;gap:8px}.lc label,.cod label{font-weight:700}.lc input,.cod input{font-size:20px;padding:11px 14px;border:2px solid var(--line);border-radius:10px;width:100%}
+.lc form p,.cod p{color:var(--ko);font-weight:600;min-height:1.4em}.regle{background:var(--ambl);border:1.5px solid #f59e0b;border-radius:10px;padding:12px 16px}
+.lien{background:none;border:0;text-decoration:underline;color:var(--mut);padding:10px;justify-self:center}
+.haut{background:var(--rose);color:#fff;padding:10px 20px;display:flex;gap:8px 20px;align-items:center;flex-wrap:wrap}.haut h1{font-size:20px}.haut div{margin-left:auto;display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap}.haut button{background:transparent;border:1.5px solid #fff;color:#fff;border-radius:8px;padding:5px 12px;min-height:38px}.haut button:hover{background:#9d174d}
+#sync{background:#fff;color:var(--mut);border-radius:20px;padding:2px 12px;font-size:14px;font-weight:600}#sync.ok{color:var(--ok)}#sync.ko{color:var(--ko)}
+nav{display:grid;grid-template-columns:repeat(7,1fr);background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{background:#fff;border:0;border-top:4px solid transparent;border-right:1px solid var(--line);padding:7px 4px 8px;display:grid;justify-items:center;gap:1px;min-height:74px}nav button:hover{background:var(--bg)}
+nav .th{font-size:12.5px;color:var(--mut)}nav .nm{font-weight:700;font-size:15px}nav .st{font-size:13px;font-weight:700;color:var(--mut)}nav .st.d{color:var(--ok)}nav .st.p{color:var(--amb)}
+nav .r{border-top-color:var(--red)}nav .b{border-top-color:var(--blue)}nav .g{border-top-color:var(--ok)}nav .r.on{background:var(--redl)}nav .b.on{background:var(--bluel)}nav .g.on{background:var(--okl)}nav [aria-disabled] .nm{color:var(--mut)}
+main{max-width:980px;margin:0 auto;padding:20px 16px 90px;display:grid;gap:16px}#profMain{max-width:1320px}
+.tete{color:#fff;border-radius:12px;padding:16px 20px;display:grid;gap:4px}.tete.r{background:var(--red)}.tete.b{background:var(--blue)}.tete.g{background:var(--ok)}.tete h2{font-size:23px}.barre{height:9px;border-radius:5px;background:rgba(0,0,0,.25);overflow:hidden;margin-top:6px}.barre i{display:block;height:100%;background:#fff}
+.carte{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:12px}.carte.ok{border-color:#4ade80}.carte.ko{border-color:#f87171}
+.qt{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}.qt h3{font-size:18px}.qt h3 span{background:var(--navy);color:#fff;border-radius:7px;padding:0 9px;margin-right:9px;font-size:15px;display:inline-block}
+.ess{display:inline-flex;gap:4px;flex:none;padding-top:6px}.ess i{width:12px;height:12px;border:2px solid #64748b;border-radius:50%}.ess i.ok{background:var(--ok);border-color:var(--ok)}.ess i.x{background:var(--ko);border-color:var(--ko)}
+.opts{display:grid;gap:8px}.opts button{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:9px;padding:10px 14px;min-height:48px;color:var(--ink)}.opts button:hover:not(:disabled){border-color:var(--navy);background:var(--bluel)}.opts .faux{background:var(--kol);border-color:#f87171;color:#7f1d1d}.opts .bon{background:var(--okl);border-color:var(--ok);font-weight:700}.opts em{font-style:normal;font-weight:800}
+.lab{font-size:15px}.lab.w{color:var(--amb)}.lab.o{color:var(--ok)}.lab.k{color:var(--ko)}.exp{background:var(--bg);border-radius:8px;padding:9px 13px}.leg{font-size:15px;color:var(--mut)}.aide{background:var(--ambl);border-radius:8px;padding:9px 13px}
+.banc{border:2px dashed #94a3b8;border-radius:10px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;min-height:66px;align-items:center}.banc span{color:var(--mut)}
+.zones{display:grid;grid-template-columns:repeat(min(var(--n),4),1fr);gap:10px}.zone{border:2px solid var(--line);border-radius:10px;padding:0 8px 10px;min-height:120px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}.zone h4{margin:0 -8px;padding:7px 10px;background:#e2e8f0;border-radius:8px 8px 0 0;font-size:16px;text-align:center}.sur{border-color:var(--navy)!important;background:var(--bluel)!important}
+.eti{background:#fff;border:1.8px solid #64748b;border-radius:8px;padding:8px 11px;text-align:left;font-size:16px;line-height:1.35;cursor:grab;color:var(--ink)}.eti .ess{margin-left:8px;padding:0;vertical-align:-1px}.eti.re{border-color:var(--amb);background:var(--ambl)}.eti.sel{outline:3px solid var(--navy);outline-offset:1px}.eti.ok{background:var(--okl);border-color:var(--ok);cursor:default}.eti.ko{background:var(--kol);border-color:var(--ko);cursor:default}
+.ret{color:var(--amb);background:var(--ambl);border:1.5px solid #f59e0b;border-radius:9px;padding:9px 13px;font-weight:600}
+.ret.fini{color:var(--ok);background:var(--okl);border-color:var(--ok)}
+blockquote{margin:0;background:var(--rosel);border-radius:10px;padding:12px 16px;font-size:18px;font-weight:600}fieldset{border:0;margin:0;padding:0}legend,.ph{font-weight:700;padding:0;margin-bottom:6px}.v{color:var(--ok)}
+.types{display:flex;flex-wrap:wrap;gap:8px}.types label{border:1.5px solid var(--line);border-radius:9px;padding:8px 14px 8px 10px;display:flex;gap:8px;align-items:center;cursor:pointer;min-height:44px}.types label:hover{border-color:var(--navy)}.types .c{border-color:var(--navy);background:var(--bluel);font-weight:700}.types .bon{border-color:var(--ok);background:var(--okl)}fieldset:disabled label{cursor:default}.types input{accent-color:var(--navy);width:18px;height:18px;margin:0}
+textarea{width:100%;border:2px solid var(--line);border-radius:9px;padding:10px 13px;resize:vertical;font-size:18px;background:#fff}textarea:disabled{background:var(--bg);color:var(--ink)}.bas{display:flex;gap:16px;align-items:center}
+.fin{background:var(--okl);border:2px solid var(--ok);border-radius:12px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;justify-content:space-between}.fin b{font-size:34px;line-height:1.1}
+.note{display:grid;grid-template-columns:1fr 1fr;gap:16px}.note div{background:#fff;border:2px solid var(--ok);border-radius:12px;padding:16px;text-align:center}.note b{font-size:50px;line-height:1.1}.note small{font-size:24px}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th{background:var(--navy);color:#fff;text-align:left;font-size:14px;padding:8px 10px;line-height:1.3}td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}ul{margin:0;padding-left:20px;display:grid;gap:9px}
+.cod{max-width:400px;margin:50px auto;background:#fff;border:2px solid var(--navy);border-radius:14px;padding:26px;display:grid;gap:10px}#prof .haut{background:var(--navy)}#prof .haut button:hover{background:#172e6e}
+.outils{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.outils p{margin-right:auto;color:var(--mut)}.gn{font-size:21px;font-weight:800}.gn small,td small{font-size:13.5px;font-weight:400;color:var(--mut)}.dt>td{background:var(--bg);padding:14px 16px}.dt h4{margin:12px 0 6px}.pd{background:#fff;font-size:15px}.pd th{background:#475569}.pd .ko td{background:var(--redl)}.pd td:nth-child(1){width:27%}.pd td:nth-child(4){width:28%}.jg{margin-top:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.jg button{border:1.5px solid var(--navy);background:#fff;border-radius:7px;padding:3px 10px;min-height:34px}.jg .on{background:var(--navy);color:#fff}.sup{background:var(--ko);margin-top:16px}.sup:hover:not(:disabled){background:#8f1414}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 20px;border-radius:10px;max-width:92vw;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}#toast.on{opacity:1}
+@media(max-width:820px){nav{display:flex;overflow-x:auto}nav button{flex:0 0 128px}.zones{grid-template-columns:1fr 1fr}.fr{grid-template-columns:repeat(4,1fr)}.zone{min-height:90px}}
+@media(max-width:480px){.zones,.note{grid-template-columns:1fr}.lc header,.lc .in{padding-left:18px;padding-right:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.outils button,.haut button,.jg,.sup,#toast,[data-det]{display:none!important}body{font-size:12px;background:#fff}}
+</style></head><body>
+<section id="login"><div class="lc"><header><h1>Mission Besoins</h1><p>Évaluation · Le questionnement et la reformulation · Séquence 2, séance 3 · 1MCV A apprentis</p></header><div class="in">
+<ol class="fr" aria-label="Les étapes de la vente"><li><b>0</b>Préparation</li><li><b>1</b>Prise de contact</li><li class="on"><b>2</b>Découverte des besoins</li><li><b>3</b>Présen&shy;tation</li><li><b>4</b>Objections</li><li><b>5</b>Conclusion</li><li><b>6</b>Vente addition&shy;nelle</li><li><b>7</b>Prise de congé</li></ol>
+<p>Chez <b>MAISONA La Rochelle</b>, le client mystère revient. Montre à Karim que tu sais découvrir un besoin et reformuler avant de proposer.</p>
+<div class="regle"><b>Les règles.</b> Six onglets, du niveau 1 au niveau 3. Tu as <b>trois essais</b> par question : plus tu fais d'essais, moins tu gagnes de points. Après le troisième, la bonne réponse s'affiche.</div>
+<form id="fLogin"><label for="prenom">Ton prénom</label><input id="prenom" maxlength="30" autocomplete="off" autofocus><p id="errP" role="alert"></p><button class="btn" id="go">Commencer l'évaluation</button></form>
+<button class="lien" id="goProf">Espace professeur</button></div></div></section>
+<section id="app" hidden><header class="haut"><h1>Mission Besoins</h1><div><span id="sync" role="status"></span><b id="qui"></b><button id="sortir">Changer d'élève</button><button id="goProf2">🔒 Professeur</button></div></header><nav id="nav" aria-label="Onglets de l'évaluation"></nav><main id="main"></main></section>
+<section id="prof" hidden><header class="haut"><h1>Tableau de bord — Mission Besoins</h1><div><button id="pSortir">Fermer</button></div></header><main id="profMain"></main></section>
+<div id="toast" role="status"></div>
+<script>
+"use strict";
+/* CONTENU PÉDAGOGIQUE — modifiable */
+const BAREME=[1,0.7,0.4,0]; // part des points au 1er, 2e, 3e essai, puis 0 si la bonne réponse est donnée
+const TYPQ={ouverte:"Ouverte",fermee:"Fermée",alternative:"Alternative",miroir:"Miroir",relais:"Relais",ricochet:"Ricochet",controle:"De contrôle"};
+const TYPR={echo:"Écho",reflet:"Reflet",clarif:"Clarification",resume:"Résumé"};
+const TABS=[
+{id:"t1",c:"r",ic:"🔍",niv:1,th:"Questionnement",nom:"Je connais",titre:"Le questionnement — les questions de cours",intro:"QCM : une seule bonne réponse par question.",items:[
+{t:"qcm",q:"À quoi sert le questionnement ?",o:["À découvrir les besoins, les motivations et les freins du client","À présenter tous les produits du rayon","À occuper le client pendant qu'il attend","À annoncer les promotions du magasin"],e:"Sans questions, je propose au hasard."},
+{t:"qcm",q:"À quel moment de la vente est-ce que je questionne le client ?",o:["Après la prise de contact et avant de proposer un produit","Avant de lui dire bonjour","Juste après l'encaissement","Après avoir présenté trois produits"],e:"Je comprends avant de proposer."},
+{t:"qcm",q:"Quelle question laisse le client s'expliquer librement ?",o:["La question ouverte","La question fermée","La question alternative","La question de contrôle"],e:"La réponse à une question ouverte est longue."},
+{t:"qcm",q:"Quelle question appelle une réponse courte : oui, non, un nombre ou une date ?",o:["La question fermée","La question ouverte","La question relais","La question ricochet"],e:"Exemple : « Avez-vous une plaque à induction ? »"},
+{t:"qcm",q:"Quelle question est à éviter pendant la découverte des besoins ?",o:["La question suggestive","La question relais","La question miroir","La question ouverte"],e:"Elle pousse le client vers une réponse : je ne découvre rien."},
+{t:"qcm",q:"À quoi servent les questions miroir, relais et ricochet ?",o:["À faire préciser ce que le client vient de dire","À conclure la vente","À faire choisir le client entre deux produits","À prendre congé"],e:"Ce sont les questions de relance : elles prouvent que j'écoute."},
+{t:"qcm",q:"Que veut dire « suivre la méthode de l'entonnoir » ?",o:["Aller des questions larges aux questions précises","Poser seulement des questions fermées","Aller des questions précises aux questions larges","Poser toutes ses questions en même temps"],e:"J'ouvre, je fais préciser, je resserre, je vérifie."},
+{t:"qcm",q:"Quel comportement montre une écoute active ?",o:["Je regarde le client, je note et je laisse un silence","Je prépare ma réponse pendant que le client parle","Je termine les phrases du client","Je range le rayon pendant qu'il m'explique"],e:"Écouter, c'est comprendre et le montrer."},
+{t:"qcm",q:"Qu'est-ce qu'un plan de découverte ?",o:["La liste préparée des informations à obtenir du client","Le plan du magasin","La liste des produits en promotion","Le ticket remis au client"],e:"Pour qui ? quel usage ? quels goûts ? quelles contraintes ? quel budget ?"},
+{t:"qcm",q:"Tom demande : « Vous voulez une poêle ? Un robot ? Une cocotte ? » Quelle erreur fait-il ?",o:["Il enchaîne des questions fermées et propose avant de comprendre","Il pose des questions trop ouvertes","Il reformule trop souvent","Il laisse un silence trop long"],e:"Le client répond « non » et la discussion s'arrête."}
+]},
+{id:"t2",c:"r",ic:"🧩",niv:2,th:"Questionnement",nom:"Je reconnais",titre:"Le questionnement — quel type de question ?",intro:"Glisse chaque étiquette dans la bonne case, ou clique sur l'étiquette puis sur la case.",items:[
+{t:"dd",titre:"Exercice A — Ouverte, fermée ou alternative ?",z:[["ouverte","Ouverte"],["fermee","Fermée"],["alternative","Alternative"]],k:[["« Que recherchez-vous pour votre cuisine ? »","ouverte"],["« Avez-vous un lave-vaisselle ? »","fermee"],["« Préférez-vous le lin ou le coton ? »","alternative"],["« Comment utilisez-vous votre terrasse ? »","ouverte"],["« Est-ce que ce miroir est pour votre entrée ? »","fermee"],["« C'est plutôt pour vous ou pour offrir ? »","alternative"]]},
+{t:"dd",titre:"Exercice B — Miroir, relais ou ricochet ?",aide:"Lis bien la réponse du vendeur (V) à la phrase du client (C).",z:[["miroir","Miroir"],["relais","Relais"],["ricochet","Ricochet"]],k:[["C : « Mon canapé est fatigué. » — V : « Fatigué ? »","miroir"],["C : « Je veux un meuble discret. » — V : « Qu'entendez-vous par discret ? »","relais"],["C : « L'ancien m'a déçu. » — V : « C'est-à-dire ? »","ricochet"],["C : « Il me faut quelque chose de solide. » — V : « Que veut dire solide, pour vous ? »","relais"],["C : « J'ai eu des problèmes de livraison. » — V : « De livraison ? »","miroir"],["C : « Finalement, je n'en suis plus très sûre. » — V : « Ah bon ? »","ricochet"]]},
+{t:"dd",titre:"Exercice C — Je vérifie ou j'influence ?",z:[["controle","De contrôle"],["suggestive","Suggestive (à éviter)"]],k:[["« Vous le voulez donc bien pour vendredi ? »","controle"],["« Vous préférez sûrement le grand modèle, non ? »","suggestive"],["« Il vous en faut donc bien six ? »","controle"],["« Ce plaid est magnifique, vous ne trouvez pas ? »","suggestive"]]},
+{t:"dd",titre:"Exercice D — Je remets l'entonnoir dans l'ordre",aide:"Mme Diallo cherche des rideaux. Dans quel ordre Inès pose-t-elle ses questions ?",un:1,z:[["1","1. J'ouvre"],["2","2. Je fais préciser"],["3","3. Je resserre"],["4","4. Je vérifie"]],k:[["« Vous les préférez unis ou à motifs ? »","3"],["« Que recherchez-vous pour vos fenêtres ? »","1"],["« Donc des rideaux unis et épais, c'est bien cela ? »","4"],["« Épais, c'est-à-dire ? »","2"]]}
+]},
+{id:"t3",c:"r",ic:"✍️",niv:3,th:"Questionnement",nom:"J'applique",titre:"Le questionnement — je pose la bonne question",intro:"Pour chaque client, choisis le type de question, puis écris ta question.",items:[
+{t:"cas",f:"q",ctx:"Mme Aubry entre et regarde le rayon jardin.",cl:"« Bonjour, je voudrais aménager ma terrasse. »",obj:"Tu ne sais encore rien. Fais-la parler librement de son projet.",ty:"ouverte",mots:"terrass|projet|amenag|recherch|cherch|besoin|envie|souhait|voul|voudri|imagin|utilis|aim|espace|exterieur|pense",ex:"Comment imaginez-vous votre terrasse ?"},
+{t:"cas",f:"q",ctx:"M. Blin veut une nouvelle poêle.",cl:"« La mienne attache, il m'en faut une autre. »",obj:"Vérifie en une question si sa plaque de cuisson est à induction. Il répondra par oui ou par non.",ty:"fermee",mots:"induction|plaque|cuisson|feux|gaz",ex:"Avez-vous une plaque à induction ?"},
+{t:"cas",f:"q",ctx:"Léa conseille un client au rayon linge de lit.",cl:"« J'hésite, je ne sais pas trop quelle matière prendre. »",obj:"Aide-le à choisir : propose-lui deux matières dans la même question.",ty:"alternative",mots:"coton|lin|percale|satin|flanelle|polyester|laine|microfibre|soie|gaze|matiere|velours|jersey",ex:"Préférez-vous le coton ou le lin ?"},
+{t:"cas",f:"q",ctx:"Une cliente hésite devant les verres.",cl:"« J'en voudrais, mais ils ont l'air fragiles. »",obj:"Relance-la en reprenant simplement son mot important, sur un ton de question.",ty:"miroir",mots:"fragile",ex:"Fragiles ?"},
+{t:"cas",f:"q",ctx:"M. Perez cherche un fauteuil.",cl:"« Je veux quelque chose de confortable. »",obj:"Le mot « confortable » est flou. Fais-le expliquer avec une vraie question.",ty:"relais",mots:"confort",ex:"Qu'entendez-vous par confortable ?"},
+{t:"cas",f:"q",ctx:"Mme Caron parle de son dernier achat.",cl:"« Le robot que j'avais avant, je ne l'utilisais jamais. »",obj:"Encourage-la à continuer avec deux ou trois mots très courts, sans reprendre ses mots.",ty:"ricochet",mots:"",ex:"C'est-à-dire ?"},
+{t:"cas",f:"q",ctx:"Un client a expliqué son besoin. Il a parlé d'un anniversaire samedi.",cl:"« … et il me le faut pour samedi. »",obj:"Avant d'aller en réserve, vérifie l'information sur la date.",ty:"controle",mots:"samedi",ex:"C'est donc bien pour samedi ?"},
+{t:"cas",f:"q",ctx:"Le client mystère revient.",cl:"« Je cherche un cadeau, quelque chose pour la cuisine. »",obj:"Commence la découverte : fais-le parler de la personne qui va recevoir le cadeau.",ty:"ouverte",mots:"qui|personne|cadeau|offr|destin|cuisin|aim|gout|habitud|lui|elle",ex:"Parlez-moi de la personne : qu'est-ce qu'elle aime cuisiner ?",qui:1}
+]},
+{id:"t4",c:"b",ic:"💬",niv:1,th:"Reformulation",nom:"Je connais",titre:"La reformulation — les questions de cours",intro:"QCM : une seule bonne réponse par question.",items:[
+{t:"qcm",q:"Reformuler, c'est…",o:["redire l'essentiel de ce que le client a dit, sans changer le sens","donner son avis sur le choix du client","présenter un produit qui plaît au client","poser la même question deux fois"],e:"Je redis pour vérifier que j'ai bien compris."},
+{t:"qcm",q:"À quel moment est-ce que je fais la reformulation résumé ?",o:["À la fin de la découverte, juste avant de proposer","Pendant l'encaissement","Avant la première question","Après la prise de congé"],e:"Sans elle, je ne passe pas à l'étape 3 de la vente."},
+{t:"qcm",q:"Quel est le bon ordre des trois temps ?",o:["J'écoute, je redis, je fais valider","Je redis, j'écoute, je propose","Je propose, je redis, j'écoute","Je fais valider, j'écoute, je redis"],e:"Je termine toujours par une question de validation."},
+{t:"qcm",q:"Quelle phrase sert à faire valider ?",o:["« C'est bien cela ? »","« Je vous écoute. »","« Bonjour, bienvenue ! »","« Suivez-moi en caisse. »"],e:"Le client peut confirmer, corriger ou compléter."},
+{t:"qcm",q:"Quelle reformulation répète les mots exacts du client ?",o:["L'écho","Le reflet","La clarification","Le résumé"],e:"L'écho encourage le client à continuer."},
+{t:"qcm",q:"Quelle reformulation redit une idée du client avec mes mots, sans rien ajouter ?",o:["Le reflet","L'écho","La clarification","Le résumé"],e:"Exemple : « Si je comprends bien… »"},
+{t:"qcm",q:"Quelle reformulation rend clair ce qui est resté flou ?",o:["La clarification","L'écho","Le reflet","Le résumé"],e:"Exemple : « Autrement dit, vous cherchez… ? »"},
+{t:"qcm",q:"Le client répond : « Non, ce n'est pas tout à fait ça. » Que fais-tu ?",o:["Je pose une nouvelle question, puis je reformule encore","Je propose quand même mon produit","Je lui dis qu'il s'est mal exprimé","J'appelle tout de suite le responsable"],e:"Ce n'est pas un échec : j'ai évité une erreur."},
+{t:"qcm",q:"Pourquoi la reformulation est-elle utile au client ?",o:["Il se sent écouté et il peut corriger ou compléter","Il obtient une remise","Il paie plus vite","Il n'a plus besoin d'essayer le produit"],e:"Elle est utile aux deux : au client et au vendeur."},
+{t:"qcm",q:"Au téléphone, quand je reformule, je pense surtout à…",o:["répéter les chiffres et les dates","parler plus fort","parler plus vite","éviter de donner mon prénom"],e:"Le client ne me voit pas : je récapitule les informations précises."}
+]},
+{id:"t5",c:"b",ic:"🧩",niv:2,th:"Reformulation",nom:"Je reconnais",titre:"La reformulation — quel type de reformulation ?",intro:"Glisse chaque étiquette dans la bonne case, ou clique sur l'étiquette puis sur la case.",items:[
+{t:"dd",titre:"Exercice A — Mme Renaud",aide:"Mme Renaud dit : « J'ai deux enfants. Les verres, chez nous, ça casse tout le temps. Et tout passe au lave-vaisselle. »",un:1,z:[["echo","Écho"],["reflet","Reflet"],["clarif","Clarification"],["resume","Résumé"]],k:[["« En résumé : des verres incassables, pour quatre, qui vont au lave-vaisselle. C'est bien cela ? »".replace("pour quatre, ","adaptés aux enfants, "),"resume"],["« Ça casse tout le temps… »","echo"],["« Autrement dit, vous cherchez des verres qui résistent aux chocs ? »","clarif"],["« Si je comprends bien, vous devez souvent racheter des verres. »","reflet"]]},
+{t:"dd",titre:"Exercice B — M. Lopez",aide:"M. Lopez dit : « Je travaille à la maison. Mon bureau est dans le salon, il y a des papiers partout. Le soir, je voudrais ne plus les voir. »",un:1,z:[["echo","Écho"],["reflet","Reflet"],["clarif","Clarification"],["resume","Résumé"]],k:[["« Si je comprends bien, votre travail prend trop de place dans votre salon. »","reflet"],["« Vous voulez dire qu'il vous faut un rangement qui se ferme ? »","clarif"],["« Pour récapituler : un bureau dans le salon, beaucoup de papiers à ranger et rien de visible le soir. C'est exact ? »","resume"],["« Des papiers partout… »","echo"]]},
+{t:"dd",titre:"Exercice C — Bonne reformulation ou piège ?",aide:"Une cliente dit : « Je cherche une lampe pour ma fille. Elle révise tard le soir. J'ai 30 €. »",z:[["ok","✅ Bonne"],["ajoute","J'ajoute une idée"],["tot","Je propose trop tôt"],["juge","Je juge"]],k:[["« Si je comprends bien, une lampe pour que votre fille révise le soir, à 30 € maximum. C'est bien cela ? »","ok"],["« Donc je vous mets cette lampe à 45 € ? »","tot"],["« Vous cherchez donc une lampe rose ? »","ajoute"],["« Elle ferait mieux de réviser plus tôt ! »","juge"],["« 30 €, c'est peu pour une bonne lampe… »","juge"],["« En résumé, une lampe pour réviser, pour 30 € au plus. C'est exact ? »","ok"]]},
+{t:"dd",titre:"Exercice D — Les trois temps",un:1,z:[["1","1. J'écoute"],["2","2. Je redis"],["3","3. Je fais valider"]],k:[["« C'est bien cela ? »","3"],["Je regarde le client, je note, je me tais","1"],["« Si je comprends bien, vous cherchez… »","2"]]}
+]},
+{id:"t6",c:"b",ic:"✍️",niv:3,th:"Reformulation",nom:"J'applique",titre:"La reformulation — je reformule",intro:"Pour chaque client, choisis le type de reformulation, puis écris ta phrase.",items:[
+{t:"cas",f:"r",ctx:"Une cliente parle de sa cuisine.",cl:"« Je n'ai pas beaucoup de place. »",obj:"Encourage-la à continuer en répétant ses mots, sans rien ajouter.",ty:"echo",mots:"place",ex:"Pas beaucoup de place…"},
+{t:"cas",f:"r",ctx:"M. Garcia vient d'emménager.",cl:"« Mon salon est sombre et le soir je n'arrive pas à lire. »",obj:"Redis son idée avec tes mots pour vérifier que tu as compris. N'ajoute rien.",ty:"reflet",mots:"lumi|eclair|sombre|clair|lire|lecture|voir|voyez",ex:"Si je comprends bien, vous manquez de lumière pour lire."},
+{t:"cas",f:"r",ctx:"Mme Simon tourne autour du rayon linge.",cl:"« Mon mari a toujours chaud, moi toujours froid. La nuit, c'est la guerre pour la couette ! »",obj:"Elle n'a pas dit clairement ce qu'elle cherche. Mets un nom sur son vrai besoin.",ty:"clarif",mots:"couette|chaud|froid|chaleur|temperature|leger|legere|deux|separe|dorm|nuit|confort",ex:"Autrement dit, vous cherchez une couette qui convient à tous les deux ?"},
+{t:"cas",f:"r",ctx:"La découverte est terminée. Tu vas proposer un produit.",cl:"« C'est pour mon frère. Il habite un studio. Il a une plaque à induction. J'ai 60 € maximum. »",obj:"Rassemble toutes les informations utiles et fais valider.",ty:"resume",groupes:[["frere"],["studio","petit","place","encombr","logement","appartement"],["induction","plaque"],["60","soixante"]],min:3,ex:"En résumé, un cadeau pour votre frère, adapté à un studio et à l'induction, à 60 € maximum. C'est bien cela ?"},
+{t:"cas",f:"r",ctx:"Message privé de Sarah sur Instagram.",cl:"« Mes rideaux ne servent à rien : le matin, le soleil me réveille à 6 h ! »",obj:"Le besoin est caché dans la phrase. Dis clairement ce qu'elle cherche.",ty:"clarif",mots:"rideau|soleil|lumi|noir|obscur|occult|dorm|reveil|opaque|sommeil|jour",ex:"Vous voulez dire qu'il vous faut des rideaux qui bloquent la lumière du matin ?"},
+{t:"cas",f:"r",ctx:"Au téléphone, à la fin de l'appel. Le client ne te voit pas.",cl:"« Je voudrais deux housses de couette, en 140, bleues. Je passe les prendre vendredi. »",obj:"Récapitule toute la commande et fais valider.",ty:"resume",groupes:[["deux","2 "],["140"],["bleu"],["vendredi"]],min:4,ex:"Pour récapituler : deux housses de couette bleues en 140, à retirer vendredi. C'est exact ?"}
+]}];
+
+/* Correction automatique des phrases tapées : règles simples, l'enseignante garde le dernier mot. */
+function nrm(s){return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/œ/g,"oe").replace(/[’'`´\-–—]/g," ").replace(/[«»"“”()]/g," ").replace(/\s+/g," ").trim();}
+const nmots=s=>nrm(s).replace(/[^a-z0-9 ]/g," ").trim().split(/\s+/).filter(Boolean).length;
+// Contrôle avant validation : ne coûte pas d'essai
+function precheck(it,txt){
+  const n=nrm(txt); if(n.replace(/[^a-z]/g,"").length<4) return "Écris ta phrase complète avant de valider.";
+  if(it.f==="q"&&!/\?/.test(txt)) return "Termine ta question par un point d'interrogation.";
+  if(it.ty==="resume"&&nmots(txt)<6) return "Ta phrase est trop courte pour un résumé.";
+  return "";
+}
+function juge(it,txt){ // renvoie {ok, msg}
+  const n=nrm(txt),w=nmots(txt),has=r=>new RegExp(r).test(n),no=m=>({ok:false,msg:m}),ok={ok:true,msg:""};
+  const first=n.replace(/^(bonjour|bonsoir|d accord|tres bien|je vois|je comprends|oui|ah|et|alors|tres|bien|madame|monsieur|sarah)\b[ ,.!:]*/g,"").replace(/^(madame|monsieur|sarah|et|alors)\b[ ,.!:]*/,"");
+  if(has("\\b(je vous (propose|conseille|mets)|prenez|nous avons (une|un|des|ce|cette)|j ai (une|un|ce|cette) .*(promo|euros|€))")) return no("Tu proposes un produit : c'est trop tôt. On découvre d'abord le besoin.");
+  if(/\b(tu|toi|ton|ta|tes|t as|t es|salut|ouais)\b/.test(n)) return no("Avec un client, on vouvoie et on garde un registre courant.");
+  const ouvre=/\b(qu est ce (que|qui)|que|quoi|quel|quels|quelle|quelles|comment|pourquoi|qu|qui)\b/.test(first), ferme1=/^(est ce que|est ce|avez vous|voulez vous|etes vous|aimez vous|vous |c est |a t|y a t|votre |il )/.test(first), parler=/(parlez|racontez|decrivez|expliquez|dites|(me|m en) (parler|decrire|dire|expliquer|raconter))/.test(n);
+  const sujet=()=>!it.mots||has(it.mots);
+  if(it.f==="q"){
+    if(it.ty==="ouverte"){
+      if(ferme1&&!parler&&!/^(c est|vous) .*\b(comment|quoi|qui|quel)/.test(first)) return no("Le client peut répondre par oui ou par non. Commence par « que », « quel » ou « comment ».");
+      if(!ouvre&&!parler) return no("Commence par « que », « quel » ou « comment » pour le laisser s'expliquer.");
+      return sujet()?ok:no("Ta question doit porter sur le projet du client.");}
+    if(it.ty==="fermee"){
+      if(!sujet()) return no("Ta question ne porte pas sur l'information demandée.");
+      if(/^(comment|pourquoi|que |qu est ce)/.test(first)) return no("Cette question est ouverte. Le client doit pouvoir répondre par oui ou par non.");
+      return ok;}
+    if(it.ty==="alternative"){
+      if(!/\bou\b/.test(n)) return no("Propose deux réponses, reliées par « ou ».");
+      if((n.match(new RegExp(it.mots,"g"))||[]).length<2) return no("Cite deux matières dans ta question.");
+      return ok;}
+    if(it.ty==="miroir"){
+      if(!sujet()) return no("Reprends le mot important du client.");
+      return w<=4?ok:no("C'est trop long : répète seulement le mot important.");}
+    if(it.ty==="relais"){
+      if(!sujet()) return no("Ta question doit porter sur le mot flou « confortable ».");
+      if(w<=2||!/(entendez|veut dire|voulez dire|c est a dire|c est quoi|signifi|pour vous|qu est ce|quel|comment|precis|expliqu|defini)/.test(n)) return no("Pose une vraie question pour qu'il explique ce mot. Exemple de début : « Qu'entendez-vous par… ».");
+      return ok;}
+    if(it.ty==="ricochet"){
+      if(w>5) return no("C'est trop long : deux ou trois mots suffisent.");
+      if(/(robot|utilis|jamais)/.test(n)) return no("Ici, tu reprends ses mots : c'est une question miroir.");
+      return /(c est a dire|ah bon|ah oui|vraiment|pourquoi|comment ca|comment cela|mais encore|et alors|pour quelle raison|par exemple|c etait|que s est il)/.test(n)?ok:no("Utilise une petite relance comme celle de ton cours (« Ah… ? », « C'est… ? »).");}
+    if(it.ty==="controle"){
+      if(!sujet()) return no("Vérifie l'information sur la date.");
+      if(/^(pour )?quand|^quel jour/.test(first)) return no("Le client a déjà donné la date : tu dois la vérifier, pas la redemander.");
+      return /\b(donc|bien|c est|confirm|exact|c etait|vous (le|la) voulez|il vous (le|la) faut|n est ce pas|correct)\b/.test(n)?ok:no("Montre que tu vérifies, avec « donc » ou « bien ».");}
+  } else {
+    if(it.ty==="echo"){
+      if(!sujet()) return no("Répète les mots exacts du client.");
+      if(/(si je comprends|autrement dit|en resume|vous voulez dire)/.test(n)) return no("L'écho répète directement les mots du client, sans début de phrase.");
+      return w<=9?ok:no("L'écho est très court : répète seulement ses mots.");}
+    if(it.ty==="reflet"){
+      if(!sujet()) return no("On ne retrouve pas l'idée du client : son salon et la lecture du soir.");
+      if(/(lampe|lampadaire|applique|plafonnier|ampoule|luminaire)/.test(n)) return no("Le client n'a pas parlé de lampe : tu ajoutes une idée. Le reflet redit seulement.");
+      return /(si je comprends|si j ai bien compris|je comprends que|vous me dites|vous dites|donc|vous manquez|vous n arrivez|vous avez (du mal|besoin)|vous trouvez|d apres ce que|vous ne (voyez|pouvez)|vous n avez pas|votre salon)/.test(n)?ok:no("Commence par « Si je comprends bien… » ou « Vous me dites que… ».");}
+    if(it.ty==="clarif"){
+      if(!sujet()) return no("Ta phrase ne parle pas du vrai besoin du client.");
+      return /(autrement dit|vous voulez dire|en d autres termes|c est a dire|vous (cherchez|recherchez|voulez|voudriez|souhaitez|souhaiteriez|aimeriez|avez besoin)|il vous (faut|faudrait)|en fait|votre besoin)/.test(n)?ok:no("Dis clairement ce qu'il cherche : « Autrement dit, vous cherchez… ? ».");}
+    if(it.ty==="resume"){
+      const t=n+" ",nb=it.groupes.filter(g=>g.some(x=>t.includes(x))).length;
+      if(nb<it.min) return no(`Il manque des informations : j'en retrouve ${nb} sur ${it.groupes.length}.`);
+      if(!/\?/.test(txt)||!/(c est (bien )?(cela|ca|exact|correct|juste|bon)|est ce (bien|exact|correct|juste|que c est|cela|ca)|exact|correct|d accord|j ai (bien|tout) (tout )?(compris|note)|ai je (bien|tout)|n est ce pas|nous sommes d accord|je n ai rien oublie|cela vous convient)/.test(n)) return no("Tu n'as pas fait valider. Termine par une question.");
+      return ok;}
+  }
+  return ok;
+}
+
+"use strict";
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycbxeWX8qYKEhCEUXpGau9VOhO3DIcvCrxocNYW7-Nn2SlZo_aB7-JxobihTJpheDtpjw/exec";
+const LS="mcvapp_besoins_s2s3_v1";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nb=s=>s.replace(/ ([?!:;»%€])/g,"\u00a0$1").replace(/« /g,"«\u00a0");
+const E=s=>nb(esc(s));
+const cleDe=p=>String(p).trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").slice(0,40);
+const cap=p=>p.trim().replace(/\s+/g," ").split(/([ -])/).map(w=>w?w[0].toUpperCase()+w.slice(1).toLowerCase():w).join("");
+const pct=x=>x==null?"—":Math.round(x*100)+"\u00a0%";
+const fr=x=>x==null?"—":String(x).replace(".",",");
+const lire=()=>{try{return JSON.parse(localStorage.getItem(LS))||{};}catch(e){return {};}};
+const ecrire=o=>{try{localStorage.setItem(LS,JSON.stringify(o));}catch(e){}};
+let tT;function toast(m,ms){const t=$("#toast");t.textContent=nb(m);t.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("on"),ms||3500);}
+async function api(o){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);
+  try{const r=await fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({app:"besoins-s2s3",...o}),signal:c.signal});return await r.json();}
+  finally{clearTimeout(t);}
+}
+/* ---------- questions et notation ---------- */
+const UN={},UT={};
+TABS.forEach(t=>{UT[t.id]=[];t.items.forEach((it,i)=>{const k=t.id+"_"+i;
+  const add=(key,u)=>{UN[key]={key,tab:t,it,...u};UT[t.id].push(key);};
+  if(it.t==="qcm") add(k,{w:1,lab:it.q,bon:it.o[0]});
+  if(it.t==="dd") it.k.forEach((c,j)=>add(k+"_"+j,{w:.5,dd:k,j,lab:it.titre.split(" — ")[0]+" — "+c[0],bon:it.z.find(z=>z[0]===c[1])[1]}));
+  if(it.t==="cas") add(k,{w:2,lab:it.cl+" "+it.obj,bon:(it.f==="q"?TYPQ:TYPR)[it.ty]+" — ex. : "+it.ex});
+});});
+function pts(rec,key){const u=UN[key],r=(rec.u||{})[key],ov=(rec.ov||{})[key];if(!r||!r.n)return 0;
+  if(u.it.t==="cas"){let p=0;if(r.t)p+=BAREME[r.t-1];
+    if(ov==="ok")p+=1;else if(ov!=="ko"&&r.p)p+=BAREME[r.p-1];return p;}
+  return r.s==="ok"?u.w*BAREME[r.n-1]:0;}
+const finie=(rec,key)=>{const r=(rec.u||{})[key];return !!(r&&r.s);};
+function bilanTab(rec,tid){let max=0,got=0,fait=0,maxF=0,recom=0,essais=0,ko=0,un=0;
+  UT[tid].forEach(k=>{const u=UN[k],r=(rec.u||{})[k];max+=u.w;if(r&&r.n){essais+=r.n;if(r.n>1)recom++;}
+    if(finie(rec,k)){fait++;maxF+=u.w;const p=pts(rec,k);got+=p;if(r.n===1&&p===u.w)un++;if(r.s==="ko"&&(rec.ov||{})[k]!=="ok")ko++;}});
+  const n=UT[tid].length;return {n,fait,done:fait===n,taux:fait===n?got/max:null,prov:maxF?got/maxF:null,recom,essais,ko,un};}
+function bilan(rec){const b=TABS.map(t=>bilanTab(rec,t.id)),d=b.filter(x=>x.done),tx=d.length?d.reduce((a,x)=>a+x.taux,0)/d.length:null;
+  const s=f=>b.reduce((a,x)=>a+x[f],0);
+  return {b,finis:d.length,taux:tx,note:tx==null?null:Math.round(tx*200)/10,recom:s("recom"),essais:s("essais"),ko:s("ko")};}
+function resume(rec){const g=bilan(rec);return {t:g.b.map(x=>x.done?Math.round(x.taux*100):null),finis:g.finis,recom:g.recom,essais:g.essais,ko:g.ko,taux:g.taux==null?null:Math.round(g.taux*100),note:g.note};}
+const nomTab=t=>"N"+t.niv+" "+t.th+" — "+t.nom;
+function faux(rec,k){const u=UN[k],r=rec.u[k];if(u.it.t==="cas"){const N=u.it.f==="q"?TYPQ:TYPR;return r.r.map((x,i)=>(i+1)+") ["+N[x[0]]+"] "+x[1]).join("  ");}
+  const a=r.s==="ok"?r.r.slice(0,-1):r.r;return a.map((x,i)=>(i+1)+") "+(u.it.t==="qcm"?u.it.o[x]:u.it.z.find(z=>z[0]===x)[1])).join("  ");}
+function etat(rec,k){const r=rec.u[k],ov=(rec.ov||{})[k];return ov==="ok"?"Accordée par l'enseignante":ov==="ko"?"Refusée par l'enseignante":!r.s?"En cours":r.s==="ko"?"Fausse après 3 essais":r.n===1?"Juste au 1er essai":"Juste au "+r.n+"e essai";}
+function ligne(rec,k){const u=UN[k];return [k,nomTab(u.tab),u.lab,rec.u[k].n,etat(rec,k),faux(rec,k),u.bon,Math.round(pts(rec,k)*100)/100,u.w];}
+/* ---------- envoi ---------- */
+let me=null,cur=null,att=new Set(),vol=new Set(),envoi=false,relance;
+function sync(t,c){const s=$("#sync");s.textContent=t;s.className=c||"";}
+function garder(){const o=lire();o[cleDe(me.prenom)]={rec:me,att:[...new Set([...att,...vol])]};ecrire(o);}
+function sauver(keys){me.rev=(me.rev||0)+1;(keys||[]).forEach(k=>att.add(k));garder();pousser();}
+async function pousser(){
+  if(envoi||!me)return;envoi=true;clearTimeout(relance);const rec=me,rev=me.rev;vol=att;att=new Set();const ks=[...vol];sync("⏳ Envoi…");
+  try{const r=await api({action:"enregistrer",eleve:rec,resume:resume(rec),lignes:ks.filter(k=>rec.u[k]).map(k=>ligne(rec,k))});
+    if(!r.ok)throw new Error(r.erreur);
+    vol=new Set();envoi=false;if(me===rec)garder();
+    if(me&&(me!==rec||me.rev!==rev))pousser();else if(me)sync("☁️ Résultats envoyés","ok");
+  }catch(e){envoi=false;if(me===rec){ks.forEach(k=>att.add(k));}vol=new Set();sync("⚠️ Connexion coupée : nouvel essai…","ko");relance=setTimeout(pousser,6000);}
+}
+async function rattraper(){ // renvoie ce qui n'avait pas pu partir de ce PC
+  const o=lire();for(const k in o){if(o[k].att&&o[k].att.length&&!(me&&cleDe(me.prenom)===k)){const rec=o[k].rec;
+    try{const r=await api({action:"enregistrer",eleve:rec,resume:resume(rec),lignes:o[k].att.filter(q=>rec.u[q]).map(q=>ligne(rec,q))});if(r.ok&&!me){const p=lire();p[k].att=[];ecrire(p);}}catch(e){}}}}
+/* ---------- connexion ---------- */
+async function connexion(ev){ev&&ev.preventDefault();const p=$("#prenom").value.trim();
+  if(p.replace(/[^a-zà-ÿ]/gi,"").length<2){$("#errP").textContent="Écris ton prénom (au moins deux lettres).";return;}
+  $("#errP").textContent="";const b=$("#go");b.disabled=true;b.textContent="Je cherche ta progression…";
+  const loc=lire()[cleDe(p)];let rec=null,enligne=true;
+  try{const r=await api({action:"charger",prenom:p});if(!r.ok)throw 0;rec=r.eleve;
+    if(loc&&loc.att&&loc.att.length&&(!rec||(loc.rec.rev||0)>=(rec.rev||0)))rec=loc.rec;
+  }catch(e){enligne=false;rec=loc?loc.rec:null;}
+  b.disabled=false;b.textContent="Commencer l'évaluation";
+  const retour=!!rec;me=rec||{prenom:cap(p),debut:Date.now(),rev:0,u:{}};me.u=me.u||{};att=new Set(loc&&rec===loc.rec?loc.att:[]);
+  $("#login").hidden=true;$("#app").hidden=false;$("#qui").textContent=me.prenom;
+  cur=(TABS.find(t=>!bilanTab(me,t.id).done)||{id:"bilan"}).id;rendre(true);sauver();
+  toast(!enligne?"Pas de connexion pour l'instant : continue, tes réponses partiront dès qu'elle revient.":retour?"Bon retour "+me.prenom+" ! Tu reprends où tu t'étais arrêté·e.":"Bonjour "+me.prenom+" ! Bonne évaluation.",5000);}
+/* ---------- rendu ---------- */
+let place={},sel=null,brou={},msg={};
+const ouvert=i=>i===0||bilanTab(me,TABS[i-1].id).done;
+function graine(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296;};}
+function melange(n,s){const g=graine(s),a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(g()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function rendre(haut){const y=scrollY;nav();const m=$("#main");m.innerHTML=cur==="bilan"?vBilan():vTab(TABS.find(t=>t.id===cur));scrollTo(0,haut?0:y);}
+function nav(){$("#nav").innerHTML=TABS.map((t,i)=>{const b=bilanTab(me,t.id),o=ouvert(i);
+  return `<button data-nav="${t.id}" class="${t.c}${cur===t.id?" on":""}" ${o?"":'aria-disabled="true"'} ${cur===t.id?'aria-current="page"':""}><span class="th">${t.th}</span><span class="nm">${t.ic} ${E(t.nom)}</span><span class="st ${b.done?"d":b.fait?"p":""}">${b.done?pct(b.taux):o?b.fait+"/"+b.n:"🔒"}</span></button>`;}).join("")
+  +`<button data-nav="bilan" class="g${cur==="bilan"?" on":""}"><span class="th">Résultats</span><span class="nm">🏆 Mon bilan</span><span class="st">${bilan(me).finis}/6</span></button>`;}
+const pastilles=r=>{const n=r?r.n:0;let h="";for(let i=1;i<=3;i++){const ok=r&&r.s==="ok"&&i===n,x=i<n||(r&&r.s!=="ok"&&i<=n);h+=`<i class="${ok?"ok":x?"x":""}"></i>`;}return `<span class="ess" aria-label="${n} essai${n>1?"s":""} sur 3">${h}</span>`;};
+const etiq=r=>!r||!r.s?(r&&r.n?`<b class="lab w">Encore ${3-r.n} essai${3-r.n>1?"s":""}</b>`:""):r.s==="ok"?`<b class="lab o">Juste au ${r.n===1?"1er":r.n+"e"} essai</b>`:`<b class="lab k">Bonne réponse donnée</b>`;
+function vTab(t){const b=bilanTab(me,t.id),i=TABS.indexOf(t);
+  let h=`<div class="tete ${t.c}"><p>Niveau ${t.niv} · ${"★".repeat(t.niv)}${"☆".repeat(3-t.niv)}</p><h2>${E(t.titre)}</h2><p>${E(t.intro)}</p><div class="barre"><i style="width:${b.fait/b.n*100}%"></i></div><p>${b.fait} sur ${b.n} réponses terminées</p></div>`;
+  if(b.done)h+=fin(t,b,i);
+  t.items.forEach((it,j)=>{const k=t.id+"_"+j;h+=it.t==="qcm"?vQcm(t,it,k,j):it.t==="dd"?vDd(it,k):vCas(it,k,j);});
+  if(b.done)h+=fin(t,b,i);return h;}
+function fin(t,b,i){const s=TABS[i+1];return `<section class="fin"><div><p>Onglet terminé. Ton taux de réussite :</p><b>${pct(b.taux)}</b></div><p>${b.un} réponse${b.un>1?"s":""} juste${b.un>1?"s":""} du premier coup sur ${b.n} · ${b.recom} question${b.recom>1?"s":""} recommencée${b.recom>1?"s":""}</p><button class="btn" data-nav="${s?s.id:"bilan"}">${s?"Onglet suivant : "+E(s.th+", "+s.nom.toLowerCase()):"Voir ma note finale"}</button></section>`;}
+function vQcm(t,it,k,j){const r=me.u[k]||{n:0,r:[]};const ord=melange(it.o.length,cleDe(me.prenom)+k);
+  return `<section class="carte ${r.s||""}" id="q_${k}"><div class="qt"><h3><span>${j+1}</span>${E(it.q)}</h3>${pastilles(r)}</div><div class="opts">${ord.map(o=>{const f=r.r.includes(o)&&o!==0,g=r.s&&o===0;
+    return `<button data-qcm="${k}" data-o="${o}" class="${f?"faux":g?"bon":""}" ${r.s||f?"disabled":""}>${E(it.o[o])}${f?" <em>✗</em>":g?" <em>✓</em>":""}</button>`;}).join("")}</div>${etiq(r)}${r.s?`<p class="exp">${E(it.e)}</p>`:""}</section>`;}
+function vDd(it,k){const ks=it.k.map((c,j)=>k+"_"+j),tout=ks.every(x=>finie(me,x));
+  const ch=j=>{const x=k+"_"+j,r=me.u[x],s=r&&r.s;return `<button class="eti ${s||""}${sel===x?" sel":""}${r&&r.n&&!s?" re":""}" ${s?"disabled":`draggable="true" data-eti="${x}"`}>${E(it.k[j][0])}${r&&r.n?pastilles(r):""}</button>`;};
+  const ord=melange(it.k.length,cleDe(me.prenom)+k),pos=j=>finie(me,ks[j])?it.k[j][1]:place[ks[j]];
+  const banc=ord.filter(j=>!pos(j)),reste=ks.filter(x=>!finie(me,x)),pret=reste.every(x=>place[x]);
+  return `<section class="carte ${tout?"ok":""}" id="q_${k}"><div class="qt"><h3>${E(it.titre)}</h3></div>${it.aide?`<p class="aide">${E(it.aide)}</p>`:""}
+  ${tout?"":`<div class="banc" data-zone="" data-dd="${k}">${banc.map(ch).join("")||"<span>Toutes les étiquettes sont placées.</span>"}</div>`}
+  <div class="zones" style="--n:${it.z.length}">${it.z.map(z=>`<div class="zone" data-zone="${z[0]}" data-dd="${k}"><h4>${E(z[1])}</h4>${ord.filter(j=>pos(j)===z[0]).map(ch).join("")}</div>`).join("")}</div>
+  ${msg[k]?`<p class="ret${tout?" fini":""}" role="status">${E(msg[k])}</p>`:""}${tout?`<p class="leg">En vert : trouvé par toi. En rouge : bonne case donnée après 3 essais.</p>`:`<button class="btn" data-verif="${k}" ${pret?"":"disabled"}>Valider cet exercice</button>`}</section>`;}
+function vCas(it,k,j){const N=it.f==="q"?TYPQ:TYPR,r=me.u[k]||{n:0,r:[]},d=brou[k]||{},ty=r.t?it.ty:d.ty,tx=r.p?r.r[r.p-1][1]:(d.tx!=null?d.tx:(r.r.length?r.r[r.r.length-1][1]:""));
+  return `<section class="carte ${r.s||""}" id="q_${k}"><div class="qt"><h3><span>${j+1}</span>${E(it.ctx)}</h3>${pastilles(r)}</div><blockquote>${E(it.cl)}</blockquote><p class="obj"><b>Ta mission :</b> ${E(it.obj)}</p>
+  <fieldset ${r.s||r.t?"disabled":""}><legend>1. ${it.f==="q"?"Quel type de question vas-tu poser ?":"Quel type de reformulation vas-tu faire ?"} ${r.t?"<b class='v'>✓ juste</b>":""}</legend><div class="types">${Object.keys(N).map(x=>`<label class="${ty===x?"c":""}${r.s==="ko"&&!r.t&&x===it.ty?" bon":""}"><input type="radio" name="${k}" data-ty="${k}" value="${x}" ${ty===x?"checked":""}>${N[x]}</label>`).join("")}</div></fieldset>
+  <label class="ph" for="tx_${k}">2. ${it.f==="q"?"Écris ta question":"Écris ta reformulation"} ${r.p?"<b class='v'>✓ juste</b>":""}</label>
+  <textarea id="tx_${k}" data-tx="${k}" rows="2" maxlength="300" spellcheck="true" ${r.s||r.p?"disabled":""}>${esc(tx)}</textarea>
+  ${msg[k]?`<p class="ret" role="status">${E(msg[k])}</p>`:""}${r.s?etiq(r)+(r.p&&r.t?`<p class="exp">Autre réponse possible : ${E(it.ex)}</p>`:`<p class="exp">Réponse attendue : <b>${N[it.ty]}</b>. Exemple : ${E(it.ex)}</p>`):`<div class="bas"><button class="btn" data-cas="${k}">Valider</button>${etiq(r)}</div>`}</section>`;}
+function vBilan(){const g=bilan(me);const L=[];TABS.forEach(t=>UT[t.id].forEach(k=>{if(finie(me,k)&&me.u[k].s==="ko"&&(me.ov||{})[k]!=="ok")L.push(k);}));
+  return `<div class="tete g"><h2>Mon bilan</h2><p>${E(me.prenom)}, ${g.finis===6?"tu as terminé l'évaluation.":"il te reste "+(6-g.finis)+" onglet"+(6-g.finis>1?"s":"")+" à terminer."}</p></div>
+  <section class="note"><div><p>${g.finis===6?"Ma note finale":"Ma note provisoire"}</p><b>${fr(g.note)}<small> / 20</small></b></div><div><p>Mon taux de réussite</p><b>${pct(g.taux)}</b></div></section>
+  <div class="tw"><table><thead><tr><th>Onglet</th><th>Taux de réussite</th><th>Justes du 1er coup</th><th>Questions recommencées</th></tr></thead><tbody>${TABS.map((t,i)=>{const b=g.b[i];return `<tr><td>${t.ic} ${E(t.th)}, niveau ${t.niv}</td><td><b>${b.done?pct(b.taux):"à terminer"}</b></td><td>${b.done?b.un+" sur "+b.n:"—"}</td><td>${b.done?b.recom:"—"}</td></tr>`;}).join("")}</tbody></table></div>
+  <p class="leg">Calcul des points : 1er essai 100 %, 2e essai 70 %, 3e essai 40 %, bonne réponse donnée 0. Mme Thinon relit tes phrases et peut modifier ta note.</p>
+  ${g.finis?`<section class="carte"><h3>Ce que je dois revoir</h3>${L.length?"<ul>"+L.map(k=>`<li>${E(UN[k].lab)}<br><b>→ ${E(UN[k].bon)}</b></li>`).join("")+"</ul>":"<p>Aucune réponse fausse après trois essais. Bravo !</p>"}</section>`:""}
+  ${g.finis===6?`<section class="carte"><p>Tes résultats sont envoyés à Mme Thinon. Vérifie en haut de la page qu'il est écrit « Résultats envoyés », puis tu peux fermer.</p></section>`:""}`;}
+/* ---------- réponses ---------- */
+function unite(k){return me.u[k]=me.u[k]||{n:0,r:[]};}
+function apres(tid,avant,k){rendre(false);if(!avant&&bilanTab(me,tid).done){const g=bilanTab(me,tid);toast("Onglet terminé : "+Math.round(g.taux*100)+" % de réussite.",5000);const f=[...document.querySelectorAll(".fin")].pop();f&&f.scrollIntoView({block:"center"});}}
+function repQcm(k,o){const r=unite(k);if(r.s||r.r.includes(o))return;const t=UN[k].tab.id,a=bilanTab(me,t).done;r.n++;r.r.push(o);if(o===0)r.s="ok";else if(r.n>=3)r.s="ko";sauver([k]);apres(t,a,k);}
+function repDd(k){const it=UN[k+"_0"].it,t=UN[k+"_0"].tab.id,a=bilanTab(me,t).done,ks=it.k.map((c,j)=>k+"_"+j).filter(x=>!finie(me,x));if(!ks.every(x=>place[x]))return;
+  let j=0,f=0,d=0;ks.forEach(x=>{const u=UN[x],r=unite(x),z=place[x];delete place[x];r.n++;r.r.push(z);if(z===it.k[u.j][1]){r.s="ok";j++;}else if(r.n>=3){r.s="ko";d++;}else f++;});
+  msg[k]=f?`${j} juste${j>1?"s":""}. ${f} étiquette${f>1?"s":""} à replacer.`:d?`Exercice terminé. ${d} bonne${d>1?"s":""} réponse${d>1?"s":""} t'${d>1?"ont":"a"} été donnée${d>1?"s":""}.`:"Exercice terminé, tout est juste !";sel=null;sauver(ks);apres(t,a,k);}
+function repCas(k){const u=UN[k],it=u.it,r=unite(k);if(r.s)return;const N=it.f==="q"?TYPQ:TYPR,ty=r.t?it.ty:(brou[k]||{}).ty,el=$("#tx_"+k),tx=(r.p?r.r[r.p-1][1]:el.value).trim().replace(/\s+/g," ");
+  if(!ty){msg[k]="Choisis d'abord un type.";if(!r.n)delete me.u[k];return rendre();}
+  const p=r.p?"":precheck(it,tx);if(p){msg[k]=p+" (Cet essai n'est pas compté.)";brou[k]={ty,tx};if(!r.n)delete me.u[k];return rendre();}
+  const a=bilanTab(me,u.tab.id).done;r.n++;r.r.push([ty,tx]);let m=[];
+  if(!r.t){if(ty===it.ty)r.t=r.n;else m.push("Ce n'est pas le bon type : relis ta mission.");}
+  if(!r.p){const v=juge(it,tx);if(v.ok)r.p=r.n;else m.push(v.msg);}
+  if(r.t&&r.p)r.s="ok";else if(r.n>=3)r.s="ko";
+  msg[k]=r.s?"":m.join(" ");brou[k]={ty,tx};sauver([k]);apres(u.tab.id,a,k);}
+/* ---------- évènements ---------- */
+document.addEventListener("click",e=>{const T=s=>e.target.closest(s);let x;
+  if(x=T("[data-nav]")){if(x.getAttribute("aria-disabled")){toast("Termine d'abord l'onglet précédent.");return;}cur=x.dataset.nav;sel=null;rendre(true);return;}
+  if(x=T("[data-qcm]"))return repQcm(x.dataset.qcm,+x.dataset.o);
+  if(x=T("[data-verif]"))return repDd(x.dataset.verif);
+  if(x=T("[data-cas]"))return repCas(x.dataset.cas);
+  if(me&&(x=T("[data-eti]"))){const z=x.closest("[data-zone]");if(sel&&sel!==x.dataset.eti&&z&&z.dataset.zone&&UN[sel].dd===z.dataset.dd)return poser(sel,z);sel=sel===x.dataset.eti?null:x.dataset.eti;return rendre();}
+  if(me&&sel&&(x=T("[data-zone]")))return poser(sel,x);
+});
+function poser(k,z){const u=UN[k];if(!u||z.dataset.dd!==u.dd)return toast("Cette étiquette appartient à un autre exercice.");
+  if(z.dataset.zone&&u.it.un){const occ=u.it.k.map((c,j)=>u.dd+"_"+j);if(occ.some(x=>finie(me,x)&&UN[x].it.k[UN[x].j][1]===z.dataset.zone))return toast("Cette case est déjà remplie.");occ.forEach(x=>{if(place[x]===z.dataset.zone)delete place[x];});}
+  if(z.dataset.zone)place[k]=z.dataset.zone;else delete place[k];sel=null;delete msg[u.dd];rendre();}
+document.addEventListener("dragstart",e=>{const c=e.target.closest&&e.target.closest("[data-eti]");if(!c)return;e.dataTransfer.setData("text/plain",c.dataset.eti);e.dataTransfer.effectAllowed="move";});
+document.addEventListener("dragover",e=>{const z=e.target.closest&&e.target.closest("[data-zone]");if(z){e.preventDefault();z.classList.add("sur");}});
+document.addEventListener("dragleave",e=>{const z=e.target.closest&&e.target.closest("[data-zone]");if(z&&!z.contains(e.relatedTarget))z.classList.remove("sur");});
+document.addEventListener("drop",e=>{const z=e.target.closest&&e.target.closest("[data-zone]");if(!z)return;e.preventDefault();z.classList.remove("sur");const k=e.dataTransfer.getData("text/plain");if(UN[k]&&me)poser(k,z);});
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.ty;if(!k)return;brou[k]={...(brou[k]||{}),ty:e.target.value,tx:$("#tx_"+k).value};e.target.closest(".types").querySelectorAll("label").forEach(l=>l.classList.toggle("c",l.contains(e.target)));});
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.tx;if(k)brou[k]={...(brou[k]||{}),tx:e.target.value};});
+document.addEventListener("paste",e=>{if(e.target.dataset&&e.target.dataset.tx){e.preventDefault();toast("Écris ta phrase toi-même : le collage est bloqué.");}});
+$("#fLogin").addEventListener("submit",connexion);
+$("#sortir").addEventListener("click",()=>{if(att.size||envoi)return toast("Attends la fin de l'envoi de tes réponses, puis recommence.");me=null;brou={};place={};msg={};$("#app").hidden=true;$("#login").hidden=false;$("#prenom").value="";$("#prenom").focus();});
+window.addEventListener("online",()=>me&&pousser());
+window.addEventListener("beforeunload",e=>{if(me&&(att.size||envoi)){e.preventDefault();e.returnValue="";}});
+/* ---------- tableau de bord ---------- */
+let P=null,det={},tim=null;
+function profOuvrir(){$("#login").hidden=true;$("#app").hidden=true;$("#prof").hidden=false;P=null;det={};$("#profMain").innerHTML=`<form class="cod" id="fCode"><h2>🔒 Espace professeur</h2><label for="code">Code d'accès</label><input id="code" type="password" autocomplete="off"><p id="errC" role="alert"></p><button class="btn">Entrer</button></form>`;$("#code").focus();}
+async function profCharger(code,muet){try{const r=await api({action:"prof",code});if(!r.ok){if(!muet)$("#errC").textContent=r.code===false?"Code incorrect.":"Le tableau ne répond pas. Réessayez.";return;}
+    if(muet&&!P)return;P={code,el:r.eleves.sort((a,b)=>a.prenom.localeCompare(b.prenom,"fr")),t:new Date()};profRendre();if(!tim)tim=setInterval(()=>{if(P&&!document.hidden)profCharger(P.code,true);},8000);
+  }catch(e){if(!muet)$("#errC").textContent="Pas de connexion. Réessayez.";else if($("#maj"))$("#maj").textContent="⚠️ Connexion coupée, nouvel essai…";}}
+const quand=t=>{if(!t)return "—";const d=new Date(t),m=Math.round((Date.now()-t)/60000);return m<1?"à l'instant":m<60?"il y a "+m+" min":d.toLocaleDateString("fr-FR")+" "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});};
+function profRendre(){const y=scrollY,L=P.el;let h=`<div class="outils"><p id="maj">Mis à jour à ${P.t.toLocaleTimeString("fr-FR")}, puis toutes les 8 secondes</p><button class="btn b2" id="pCsv">Exporter (CSV)</button><button class="btn b2" id="pImp">Imprimer</button></div>`;
+  if(!L.length)h+=`<section class="carte"><p>Aucun élève pour l'instant. Les prénoms apparaissent dès la première connexion.</p></section>`;
+  else{h+=`<div class="tw"><table><thead><tr><th>Élève</th><th>Activité</th>${TABS.map(t=>`<th>${t.th==="Questionnement"?"Question.":"Reform."}<br>${t.ic} niv. ${t.niv}</th>`).join("")}<th>Questions recom­mencées</th><th>Fausses après 3 essais</th><th>Taux</th><th>Note /20</th><th></th></tr></thead><tbody>${L.map(r=>{const g=bilan(r),k=cleDe(r.prenom);
+    return `<tr><td><b>${esc(r.prenom)}</b></td><td>${quand(r.vu)}<br><small>${g.finis} onglet${g.finis>1?"s":""} sur 6</small></td>${g.b.map(b=>`<td>${b.done?"<b>"+pct(b.taux)+"</b>":b.fait||b.essais?`<small>en cours ${b.fait}/${b.n}</small>`:"—"}</td>`).join("")}<td>${g.recom}</td><td>${g.ko}</td><td><b>${pct(g.taux)}</b></td><td class="gn">${fr(g.note)}${g.finis&&g.finis<6?"<br><small>provisoire</small>":""}</td><td><button class="btn b2" data-det="${esc(k)}" aria-expanded="${!!det[k]}">${det[k]?"Fermer":"Détail"}</button></td></tr>${det[k]?`<tr class="dt"><td colspan="13">${profDetail(r)}</td></tr>`:""}`;}).join("")}</tbody></table></div>`;
+    const c={};L.forEach(r=>Object.keys(r.u||{}).forEach(k=>{if(UN[k]&&r.u[k].n>1){c[k]=c[k]||{e:0,ko:0};c[k].e++;if(r.u[k].s==="ko")c[k].ko++;}}));
+    const top=Object.entries(c).sort((a,b)=>b[1].ko-a[1].ko||b[1].e-a[1].e).slice(0,8);
+    if(top.length)h+=`<section class="carte"><h3>Les questions à reprendre avec la classe</h3><ul>${top.map(([k,v])=>`<li><b>${v.e} élève${v.e>1?"s":""} en erreur</b>${v.ko?`, dont ${v.ko} après 3 essais`:""} · ${E(nomTab(UN[k].tab))}<br>${E(UN[k].lab)}</li>`).join("")}</ul></section>`;}
+  $("#profMain").innerHTML=h;scrollTo(0,y);}
+function profDetail(r){let h="";TABS.forEach(t=>{const ks=UT[t.id].filter(k=>r.u[k]&&r.u[k].n&&(UN[k].it.t==="cas"||r.u[k].n>1));const b=bilanTab(r,t.id);if(!b.essais)return;
+    h+=`<h4>${t.ic} ${E(nomTab(t))} : ${b.done?pct(b.taux):"en cours"} · ${b.un} juste${b.un>1?"s":""} du 1er coup sur ${b.n}</h4>`;
+    h+=ks.length?`<table class="pd"><thead><tr><th>Question</th><th>Essais</th><th>Résultat</th><th>Ce que l'élève a répondu</th><th>Bonne réponse</th></tr></thead><tbody>${ks.map(k=>{const x=r.u[k],c=UN[k].it.t==="cas",ov=(r.ov||{})[k];return `<tr class="${(ov||x.s)==="ko"?"ko":""}"><td>${E(UN[k].lab)}</td><td>${x.n}</td><td>${E(etat(r,k))}${c&&x.s==="ko"?`<br><small>Type : ${x.t?"juste":"faux"} · Phrase : ${x.p?"juste":"fausse"}</small>`:""}</td><td>${E(faux(r,k)).replace(/  /g,"<br>")}</td><td>${E(UN[k].bon)}${c&&x.s?`<div class="jg"><span>Phrase :</span> <button data-ov="ok" data-q="${k}" data-e="${esc(r.prenom)}" class="${ov==="ok"?"on":""}">J'accorde le point</button><button data-ov="ko" data-q="${k}" data-e="${esc(r.prenom)}" class="${ov==="ko"?"on":""}">Je refuse</button></div>`:""}</td></tr>`;}).join("")}</tbody></table>`:"<p>Aucune erreur.</p>";});
+  return (h||"<p>Pas encore de réponse.</p>")+`<button class="btn sup" data-sup="${esc(r.prenom)}">Effacer les résultats de ${esc(r.prenom)}</button>`;}
+$("#goProf").addEventListener("click",profOuvrir);$("#goProf2").addEventListener("click",()=>{if(att.size||envoi)return toast("Attends l'envoi de tes réponses.");me=null;profOuvrir();});
+$("#pSortir").addEventListener("click",()=>{P=null;clearInterval(tim);tim=null;$("#prof").hidden=true;$("#login").hidden=false;});
+document.addEventListener("submit",e=>{if(e.target.id==="fCode"){e.preventDefault();$("#errC").textContent="Vérification…";profCharger($("#code").value);}});
+document.addEventListener("click",async e=>{if(!P)return;const T=s=>e.target.closest(s);let x;
+  if(x=T("[data-det]")){det[x.dataset.det]=!det[x.dataset.det];return profRendre();}
+  if(x=T("[data-ov]")){const r=P.el.find(a=>a.prenom===x.dataset.e),q=x.dataset.q,v=(r.ov||{})[q]===x.dataset.ov?null:x.dataset.ov;r.ov=r.ov||{};if(v)r.ov[q]=v;else delete r.ov[q];profRendre();
+    try{const z=await api({action:"corriger",code:P.code,prenom:r.prenom,q,val:v,resume:resume(r),lignes:[ligne(r,q)]});if(!z.ok)throw 0;toast("Note de "+r.prenom+" mise à jour.");}catch(_){toast("La correction n'est pas partie. Réessayez.");}return;}
+  if(x=T("[data-sup]")){const n=x.dataset.sup;if(x.dataset.sur!=="1"){x.dataset.sur="1";x.textContent="Cliquer encore pour effacer définitivement "+n;return;}
+    try{const z=await api({action:"supprimer",code:P.code,prenom:n});if(!z.ok)throw 0;P.el=P.el.filter(a=>a.prenom!==n);const o=lire();delete o[cleDe(n)];ecrire(o);profRendre();toast("Résultats effacés.");}catch(_){toast("Rien n'a été effacé. Réessayez.");}return;}
+  if(T("#pImp"))return print();
+  if(T("#pCsv")){const R=[["Prénom","Onglet","Question","Essais","Résultat","Réponses","Bonne réponse","Points","Sur","Taux %","Note /20"]];P.el.forEach(r=>{const g=bilan(r);TABS.forEach(t=>UT[t.id].forEach(k=>{if(r.u[k]&&r.u[k].n){const l=ligne(r,k).slice(1);l[6]=fr(l[6]);l[7]=fr(l[7]);R.push([r.prenom,...l,g.taux==null?"":Math.round(g.taux*100),g.note==null?"":fr(g.note)]);}}));});
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+R.map(l=>l.map(c=>'"'+String(c).replace(/^([=+\-@])/,"'$1").replace(/"/g,'""')+'"').join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"}));a.download="Besoins_S2S3_1MCV_apprentis.csv";a.click();}
+});
+rattraper();
+
+</script></body></html>
