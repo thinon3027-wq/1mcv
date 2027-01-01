@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1MCV · Évaluation séance 5 — Préparer et organiser mon point de vente</title>
+<style>
+:root{--v:#007A55;--vv:#00C27C;--menthe:#5EDDA8;--rose:#E11D48;--ambre:#F59E0B;--cyan:#0E9BC4;--violet:#6D3EE0;--gris:#4B5B54;--tx:#16211C;--ok:#0A8F5A;--ko:#DC2626;--orange:#D97706}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Work Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.5;color:var(--tx);background:#F4FBF8}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;color:var(--v);margin:0 0 8px}
+button{font:inherit;cursor:pointer}
+.hidden{display:none!important}
+header{background:#fff;border-bottom:3px solid var(--vv);padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+header .t{font-family:Outfit,system-ui,sans-serif;font-weight:700;color:var(--v);font-size:19px}
+header .who{margin-left:auto;color:var(--gris)}
+header .note{border:2px solid var(--v);border-radius:10px;padding:2px 10px;font-weight:700;color:var(--v)}
+.btn{border:2px solid var(--v);background:#fff;color:var(--v);border-radius:10px;padding:8px 16px;font-weight:700}
+.btn.plein{background:var(--v);color:#fff}
+.btn.rose{border-color:var(--rose);color:var(--rose)}
+.btn:disabled{opacity:.45;cursor:default}
+.wrap{max-width:1180px;margin:0 auto;padding:18px}
+nav{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:5px;padding:10px 18px 0;max-width:1180px;margin:0 auto;border-bottom:3px solid var(--v)}
+nav .lv{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:2px solid #CBEBDD;border-bottom:none;border-radius:12px 12px 0 0;padding:8px 14px 6px;font-size:15px;font-weight:600;color:var(--v);flex:1 0 auto;white-space:nowrap;margin-bottom:-3px}
+nav .lv .pc{font-size:13px;color:var(--gris);font-weight:700}
+nav .lv.on{background:var(--v);color:#fff;border-color:var(--v)}
+nav .lv.on .pc{color:#fff}
+nav .lv:hover:not(.on){border-color:var(--vv)}
+nav .sep{flex:none;width:2px;background:#CBEBDD;margin:6px 2px 8px}
+main{min-width:0}
+.carte{background:#fff;border:2px solid #CBEBDD;border-radius:14px;padding:20px;margin-bottom:16px}
+.consigne{border:2px solid var(--ambre);border-left:7px solid var(--ambre);border-radius:6px 12px 12px 6px;padding:10px 14px;background:#fff;margin:0 0 14px}
+.consigne b.ct{color:#8A5B10;font-family:Outfit,system-ui,sans-serif}
+.ctx{border:2px solid var(--violet);border-left:7px solid var(--violet);border-radius:6px 12px 12px 6px;padding:10px 14px;background:#fff;margin:0 0 14px}
+.barre{height:12px;background:#E3F5EC;border-radius:8px;overflow:hidden;margin:6px 0 2px}
+.barre i{display:block;height:100%;background:var(--vv)}
+.q{border:2px solid #CBEBDD;border-radius:12px;padding:14px;margin-bottom:12px;background:#fff}
+.q .num{font-weight:700;color:var(--v)}
+.q .opts{display:grid;gap:8px;margin-top:10px}
+.q .opt{display:flex;gap:10px;align-items:flex-start;border:2px solid #CBEBDD;border-radius:10px;padding:8px 12px;background:#fff;text-align:left}
+.q .opt.sel{border-color:var(--v);background:#EFFFF7}
+.q .opt.bon{border-color:var(--ok);background:#E8FFF2}
+.q .opt.faux{border-color:var(--ko);background:#FFF1F1;text-decoration:line-through}
+.q .opt:disabled{cursor:default}
+.fb{margin-top:8px;font-weight:600}
+.fb.ok{color:var(--ok)} .fb.ko{color:var(--ko)} .fb.cor{color:var(--orange)}
+.essais{color:var(--gris);font-size:14px}
+.img{margin:8px 0;text-align:center}
+.img svg{max-width:100%;height:auto}
+/* glisser-déposer */
+.banque{display:flex;flex-wrap:wrap;gap:8px;min-height:62px;border:2px dashed var(--cyan);border-radius:12px;padding:10px;background:#fff;margin-bottom:14px}
+.banque .vide{color:var(--gris);font-size:14px;align-self:center}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--v);background:#fff;border-radius:10px;padding:6px 10px;font-weight:600;font-size:15px;touch-action:none;user-select:none;cursor:grab}
+.chip.sel{outline:3px solid var(--ambre)}
+.chip.bon{border-color:var(--ok);background:#E8FFF2;cursor:default}
+.chip.cor{border-color:var(--orange);background:#FFF6E6;cursor:default}
+.chip svg{width:46px;height:46px;flex:none}
+.chip.prod{flex-direction:column;width:112px;text-align:center;font-size:13px;padding:6px}
+.ghost{position:fixed;pointer-events:none;z-index:99;opacity:.9;transform:translate(-50%,-50%)}
+.drop{border:2px dashed var(--v);border-radius:10px;background:rgba(255,255,255,.92);min-height:40px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;padding:3px}
+.drop.hov{background:#E8FFF2;border-style:solid}
+.plan{position:relative;max-width:820px;margin:0 auto}
+.plan svg{width:100%;height:auto;display:block}
+.plan .drop{position:absolute;min-height:0}
+.plan .drop .chip{font-size:12px;padding:2px 6px}
+.plan .drop .ph{font-size:12px;color:var(--gris)}
+.gond{display:grid;grid-template-columns:150px 1fr;gap:6px;max-width:820px;margin:0 auto;border:4px solid var(--v);border-radius:8px;padding:8px;background:#fff}
+.gond .niv{font-family:Outfit,system-ui,sans-serif;font-weight:700;color:var(--v);display:flex;align-items:center;font-size:15px;border-bottom:4px solid var(--v)}
+.gond .drop{min-height:118px;border-radius:4px;border-bottom:4px solid var(--v);justify-content:flex-start}
+.ordre{display:grid;gap:8px;max-width:760px}
+.ordre .slot{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center}
+.ordre .n{width:40px;height:40px;border-radius:50%;border:2px solid var(--v);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--v)}
+.ordre .drop{justify-content:flex-start;min-height:46px}
+/* étiquette */
+.etiq{max-width:560px;margin:10px auto;border:3px solid var(--tx);border-radius:12px;padding:16px;background:#fff;display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.etiq label{font-size:13px;color:var(--gris);display:block}
+.etiq input{width:100%;font:inherit;font-size:18px;border:2px solid #9DB8AC;border-radius:8px;padding:6px 8px}
+.etiq input.bon{border-color:var(--ok);background:#E8FFF2}
+.etiq input.ko{border-color:var(--ko)}
+.etiq input.cor{border-color:var(--orange);background:#FFF6E6}
+.etiq .grand{grid-column:1/3}
+.etiq .prix input{font-size:30px;font-weight:700;text-align:right}
+.etiq .cb{grid-column:1/3;display:flex;justify-content:space-between;align-items:center;color:var(--gris);font-size:13px}
+.fiche{border:2px solid #CBEBDD;border-radius:12px;padding:10px 14px;background:#fff;margin-bottom:12px}
+.fiche li{margin-bottom:3px}
+.bas{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.res table,.prof table{border-collapse:collapse;width:100%;font-size:15px}
+.res td,.res th,.prof td,.prof th{border:1px solid #CBEBDD;padding:6px 8px;text-align:left}
+.res th,.prof th{color:var(--v);border-bottom:3px solid var(--vv)}
+textarea{width:100%;min-height:90px;font:inherit;font-size:14px;border:2px solid #9DB8AC;border-radius:10px;padding:8px}
+.qr svg{width:260px;height:260px;border:2px solid var(--v);border-radius:10px;background:#fff}
+.depot{border:3px dashed var(--v);border-radius:14px;padding:22px;text-align:center;background:#fff;margin:10px 0;font-weight:600;color:var(--v)}
+.depot.hov{background:#E8FFF2}
+#video{width:100%;max-width:460px;border-radius:12px;border:3px solid var(--v);display:block;margin:8px auto}
+.code{word-break:break-all;font-family:ui-monospace,Consolas,monospace;font-size:13px;border:2px solid var(--v);border-radius:10px;padding:10px;background:#fff}
+.accueil{max-width:560px;margin:60px auto}
+.accueil input{font:inherit;font-size:20px;width:100%;border:2px solid var(--v);border-radius:10px;padding:10px;margin:8px 0 14px}
+.legende{font-size:14px;color:var(--gris)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.bin{border:3px solid var(--v);border-radius:12px;background:#fff;padding:8px}
+.bin h3{font-size:17px;margin:2px 4px 8px}
+.bin .drop{min-height:170px;align-items:flex-start;justify-content:flex-start;align-content:flex-start}
+.rappel{border:2px solid var(--cyan);border-left:7px solid var(--cyan);border-radius:6px 12px 12px 6px;padding:10px 14px;background:#fff;margin:0 0 14px}
+.rappel b.ct{color:#0B6E8C;font-family:Outfit,system-ui,sans-serif}
+.calc{display:grid;gap:10px}
+.calc .l{border:2px solid #CBEBDD;border-radius:12px;padding:12px 14px;background:#fff}
+.calc .saisie{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.calc input{font:inherit;font-size:19px;width:170px;border:2px solid #9DB8AC;border-radius:8px;padding:6px 8px;text-align:right}
+.calc input.bon{border-color:var(--ok);background:#E8FFF2}.calc input.ko{border-color:var(--ko)}.calc input.cor{border-color:var(--orange);background:#FFF6E6}
+header .chrono{font-variant-numeric:tabular-nums;color:var(--gris);font-weight:600}
+.envoi{font-size:14px;color:var(--gris)}.envoi.ok{color:var(--ok)}.envoi.ko{color:var(--ko)}
+.bareme{display:inline-block;border:2px solid var(--v);border-radius:8px;padding:0 8px;font-weight:700;color:var(--v);font-size:15px;margin-left:6px}
+@media (max-width:860px){nav .lv{padding:6px 8px;font-size:13px}.gond{grid-template-columns:96px 1fr}.etiq{grid-template-columns:1fr}.etiq .grand,.etiq .cb{grid-column:1}}
+</style>
+</head>
+<body>
+
+<!-- ============ ACCUEIL ============ -->
+<section id="pAccueil" class="accueil carte">
+  <h1>Séance 5 — Évaluation<br>Préparer et organiser mon point de vente</h1>
+  <p>1MCV · Bac Pro Métiers du Commerce et de la Vente · épreuve E2</p>
+  <label for="prenom"><b>Mon prénom</b></label>
+  <input id="prenom" autocomplete="off" maxlength="30" placeholder="Écris ton prénom">
+  <label for="initiale"><b>L'initiale de mon nom</b> (pour qu'on ne confonde pas deux prénoms)</label>
+  <input id="initiale" autocomplete="off" maxlength="3" placeholder="Ex. : M">
+  <div class="bas"><button class="btn plein" id="bCommencer">Commencer</button>
+  <button class="btn" id="bProfA">Espace professeur</button></div>
+  <div class="consigne"><b class="ct">Évaluation · durée prévue : environ 1 h 10</b>
+  <ul style="margin:6px 0 0;padding-left:20px">
+   <li>13 onglets, 3 thèmes : l'espace de vente, l'implantation, l'ILV-PLV et l'étiquetage.</li>
+   <li>Pour chaque question, tu as <b>3 essais</b>. Réussi au 1<sup>er</sup> essai : 100 % des points · au 2<sup>e</sup> : 60 % · au 3<sup>e</sup> : 30 %. Après 3 essais, la correction s'affiche et la question ne rapporte rien.</li>
+   <li>Chaque onglet affiche ton <b>pourcentage de réussite</b> et ses points. À la fin, tu obtiens une <b>note sur 20</b>. Tes résultats sont envoyés automatiquement à ta professeure.</li>
+   <li>Prends ton temps : lis bien avant de valider. Chaque erreur fait baisser ta note.</li></ul></div>
+</section>
+
+<!-- ============ APPLI ÉLÈVE ============ -->
+<div id="pAppli" class="hidden">
+<header>
+  <span class="t">Évaluation S5 · Préparer et organiser mon point de vente</span>
+  <span class="who" id="who"></span>
+  <span class="chrono" id="chrono" title="Temps passé sur l'évaluation">⏱ 0 min</span>
+  <span class="note" id="noteG">— / 20</span>
+  <span class="envoi" id="etatEnvoi"></span>
+  <button class="btn plein" id="bEnvoyer">Envoyer mes résultats</button>
+</header>
+<nav id="nav"></nav>
+<div class="wrap">
+  <main id="main"></main>
+</div>
+</div>
+
+<!-- ============ ESPACE PROFESSEUR ============ -->
+<section id="pProf" class="hidden wrap" style="display:block;max-width:1240px">
+  <div class="carte prof">
+    <h1>Espace professeur</h1>
+    <div id="profLogin">
+      <label for="codeProf"><b>Code professeur</b> (en majuscules, sans espace)</label>
+      <input id="codeProf" type="password" autocomplete="off" autocapitalize="characters" style="font:inherit;font-size:18px;border:2px solid var(--v);border-radius:10px;padding:8px;width:260px;display:block;margin:8px 0">
+      <div class="bas"><button class="btn plein" id="bProfOk">Entrer</button><button class="btn" id="bProfRetour">Retour</button></div>
+      <p class="fb ko" id="profErr"></p>
+    </div>
+    <div id="profZone" class="hidden">
+      <div class="bas">
+        <a class="btn plein" id="lienSheet" target="_blank" rel="noopener" style="text-decoration:none">Ouvrir le Google Sheet des résultats</a>
+        <button class="btn" id="bActu">Actualiser</button>
+        <button class="btn" id="bCsv">Exporter (CSV)</button>
+        <button class="btn" id="bProfQuitter">Quitter l'espace professeur</button>
+      </div>
+      <p id="profMsg" class="legende"></p>
+      <div id="profTable" style="overflow-x:auto"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+"use strict";
+/* ---------------------------------------------------------------- outils */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const COEF = [1, 0.6, 0.3];          // réussite au 1er, 2e, 3e essai
+const MAX = 3;
+function sha256(ascii){ // implémentation compacte (domaine public)
+  function rr(v,a){return (v>>>a)|(v<<(32-a));}
+  const mp=Math.pow, mw=mp(2,32); let res="", words=[], len=ascii.length*8;
+  let hash=[], k=[], pc=0; const isC={};
+  for(let c=2;pc<64;c++){ if(!isC[c]){ for(let i=0;i<313;i+=c) isC[i]=c; hash[pc]=(mp(c,.5)*mw)|0; k[pc++]=(mp(c,1/3)*mw)|0; } }
+  hash=hash.slice(0,8);
+  ascii+="\x80"; while(ascii.length%64-56) ascii+="\x00";
+  for(let i=0;i<ascii.length;i++){ const j=ascii.charCodeAt(i); words[i>>2]|=j<<((3-i)%4)*8; }
+  words[words.length]=((len/mw)|0); words[words.length]=len;
+  for(let j=0;j<words.length;){ const w=words.slice(j,j+=16), oh=hash; hash=hash.slice(0,8);
+    for(let i=0;i<64;i++){ const w15=w[i-15], w2=w[i-2], a=hash[0], e=hash[4];
+      const t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+      const t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+      hash=[(t1+t2)|0].concat(hash); hash[4]=(hash[4]+t1)|0; }
+    for(let i=0;i<8;i++) hash[i]=(hash[i]+oh[i])|0; }
+  for(let i=0;i<8;i++) for(let j=3;j+1;j--){ const b=(hash[i]>>(j*8))&255; res+=((b<16)?0:"")+b.toString(16); }
+  return res;
+}
+const utf8 = s => unescape(encodeURIComponent(s));
+const SEL = "s5-1mcv-pdv";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxhpUc4ywybRabrIfutuOig9U74WhZB6KwW9UTbHp-L6t8l0oo-s533JzqcpGwAJvnv6g/exec";
+const APP = "s5-eval-1mcv";
+function store(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function load(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
+function norm(s){ return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/€|eur(os?)?/g,"").replace(/\s+/g,"").replace(",","."); }
+
+/* ---------------------------------------------------------------- visuels produits */
+const P = {
+ lavelinge:'<svg viewBox="0 0 60 60"><rect x="10" y="5" width="40" height="50" rx="4" fill="#fff" stroke="#16211C" stroke-width="2.5"/><path d="M10 15h40" stroke="#16211C" stroke-width="2"/><circle cx="16" cy="10" r="2" fill="#0E9BC4"/><circle cx="30" cy="35" r="13" fill="#DFF3FA" stroke="#16211C" stroke-width="2.5"/><circle cx="30" cy="35" r="7" fill="none" stroke="#0E9BC4" stroke-width="2"/></svg>',
+ purif:'<svg viewBox="0 0 60 60"><rect x="16" y="4" width="28" height="52" rx="6" fill="#fff" stroke="#16211C" stroke-width="2.5"/><path d="M22 14h16M22 20h16M22 26h16M22 32h16" stroke="#4B5B54" stroke-width="2"/><circle cx="30" cy="45" r="4" fill="#00C27C"/><text x="30" y="60" font-size="8" text-anchor="middle" font-weight="700" fill="#DC2626">15 kg</text></svg>',
+ cafe:'<svg viewBox="0 0 60 60"><rect x="14" y="6" width="32" height="44" rx="5" fill="#fff" stroke="#16211C" stroke-width="2.5"/><rect x="20" y="12" width="20" height="10" rx="2" fill="#DFF3FA" stroke="#16211C" stroke-width="1.5"/><path d="M26 30h8v10h-8z" fill="#7C4A1E"/><rect x="10" y="50" width="40" height="5" rx="2" fill="#16211C"/><text x="46" y="10" font-size="9" font-weight="700" fill="#E11D48">NEW</text></svg>',
+ piles:'<svg viewBox="0 0 60 60"><rect x="12" y="14" width="14" height="36" rx="3" fill="#F59E0B" stroke="#16211C" stroke-width="2"/><rect x="16" y="10" width="6" height="5" fill="#16211C"/><rect x="32" y="14" width="14" height="36" rx="3" fill="#F59E0B" stroke="#16211C" stroke-width="2"/><rect x="36" y="10" width="6" height="5" fill="#16211C"/><text x="30" y="58" font-size="8" text-anchor="middle" fill="#16211C">4,99 €</text></svg>',
+ ecouteurs:'<svg viewBox="0 0 60 60"><circle cx="20" cy="26" r="8" fill="#fff" stroke="#16211C" stroke-width="2.5"/><circle cx="40" cy="26" r="8" fill="#fff" stroke="#16211C" stroke-width="2.5"/><path d="M20 34v14M40 34v14" stroke="#16211C" stroke-width="3" stroke-linecap="round"/><text x="30" y="58" font-size="8" text-anchor="middle" fill="#16211C">9,99 €</text></svg>',
+ casqueEnfant:'<svg viewBox="0 0 60 60"><path d="M14 36a16 16 0 0132 0" fill="none" stroke="#E11D48" stroke-width="5"/><rect x="8" y="32" width="12" height="18" rx="5" fill="#F59E0B" stroke="#16211C" stroke-width="2"/><rect x="40" y="32" width="12" height="18" rx="5" fill="#F59E0B" stroke="#16211C" stroke-width="2"/><circle cx="14" cy="41" r="2.5" fill="#fff"/><circle cx="46" cy="41" r="2.5" fill="#fff"/></svg>',
+ robot:'<svg viewBox="0 0 60 60"><rect x="16" y="14" width="28" height="22" rx="5" fill="#DFF3FA" stroke="#16211C" stroke-width="2.5"/><circle cx="25" cy="24" r="3" fill="#16211C"/><circle cx="35" cy="24" r="3" fill="#16211C"/><path d="M30 6v8" stroke="#16211C" stroke-width="2"/><circle cx="30" cy="6" r="3" fill="#E11D48"/><rect x="20" y="38" width="20" height="16" rx="3" fill="#00C27C" stroke="#16211C" stroke-width="2"/></svg>',
+ casquePromo:'<svg viewBox="0 0 60 60"><path d="M12 36a18 18 0 0136 0" fill="none" stroke="#16211C" stroke-width="5"/><rect x="6" y="32" width="12" height="20" rx="5" fill="#16211C"/><rect x="42" y="32" width="12" height="20" rx="5" fill="#16211C"/><rect x="18" y="2" width="26" height="13" rx="3" fill="#E11D48"/><text x="31" y="12" font-size="9" text-anchor="middle" font-weight="700" fill="#fff">-30 %</text></svg>',
+ carton:'<svg viewBox="0 0 60 60"><path d="M8 20l22-10 22 10v26l-22 10-22-10z" fill="#E8C9A0" stroke="#16211C" stroke-width="2.5"/><path d="M8 20l22 10 22-10M30 30v26" stroke="#16211C" stroke-width="2" fill="none"/><text x="30" y="8" font-size="8" text-anchor="middle" font-weight="700" fill="#4B5B54">STOCK</text></svg>',
+};
+
+/* ---------------------------------------------------------------- gondoles pour identifier l'implantation */
+function gondoleSVG(cells, titre){
+  const W=420,H=230; let s=`<svg viewBox="0 0 ${W} ${H}" width="420"><rect x="4" y="${titre?30:4}" width="${W-8}" height="${H-(titre?34:8)}" fill="#fff" stroke="#007A55" stroke-width="3"/>`;
+  if(titre) s+=`<rect x="70" y="2" width="280" height="26" rx="5" fill="#fff" stroke="#16211C" stroke-width="2"/><text x="210" y="21" text-anchor="middle" font-size="15" font-weight="700" fill="#16211C">${titre}</text>`;
+  const top=titre?36:10, rows=cells.length, cols=cells[0].length, cw=(W-20)/cols, rh=(H-top-10)/rows;
+  for(let r=0;r<rows;r++){ for(let c=0;c<cols;c++){ const [txt,col]=cells[r][c];
+      s+=`<rect x="${12+c*cw}" y="${top+r*rh+3}" width="${cw-6}" height="${rh-8}" rx="4" fill="#fff" stroke="${col}" stroke-width="2.4"/><text x="${12+c*cw+(cw-6)/2}" y="${top+r*rh+rh/2+4}" text-anchor="middle" font-size="${txt.length>6?11:14}" font-weight="700" fill="${col}">${txt}</text>`; }
+    s+=`<path d="M4 ${top+r*rh+rh-3}H${W-4}" stroke="#007A55" stroke-width="3"/>`; }
+  return s+"</svg>";
+}
+const R="#DC2626", B="#2563EB", Y="#B7791F", G="#0A8F5A";
+const gV = gondoleSVG([0,1,2,3].map(()=>[["Aspi.",R],["Aspi.",R],["Café",B],["Café",B],["Fer",Y],["Fer",Y]]));
+const gH = gondoleSVG([[["Aspi.",R],["Aspi.",R],["Aspi.",R],["Aspi.",R],["Aspi.",R],["Aspi.",R]],[["Café",B],["Café",B],["Café",B],["Café",B],["Café",B],["Café",B]],[["Fer",Y],["Fer",Y],["Fer",Y],["Fer",Y],["Fer",Y],["Fer",Y]],[["Fer",Y],["Fer",Y],["Fer",Y],["Fer",Y],["Fer",Y],["Fer",Y]]]);
+const gM = gondoleSVG([[["Tél.",G],["Tél.",G],["Tél.",G],["Tél.",G]],[["Tablette",G],["Tablette",G],["Montre",G],["Montre",G]],[["Casque",G],["Casque",G],["Enceinte",G],["Enceinte",G]]], "Espace VOLTA");
+const gF = gondoleSVG([[["KERLUX",R],["VOLTA",G],["NORDO",B],["KERLUX",R]],[["NORDO",B],["KERLUX",R],["VOLTA",G],["NORDO",B]],[["VOLTA",G],["NORDO",B],["KERLUX",R],["VOLTA",G]]], "Rayon ASPIRATEURS");
+
+/* ---------------------------------------------------------------- les niveaux */
+const IMPL = ["Implantation verticale","Implantation horizontale","Implantation par marque","Implantation par famille"];
+const LEVELS = [
+ /* =========================== THÈME 1 · L'ESPACE DE VENTE =========================== */
+ {id:"e1", tab:"Espace 1", theme:"Espace de vente", titre:"1 · Je sais : le vocabulaire", type:"qcm", pts:1.5, mel:true,
+  consigne:"Lis chaque question et choisis la bonne réponse, puis clique sur Valider.",
+  items:[
+   ["Une zone chaude, c'est…",["une partie du magasin où passent beaucoup de clients","une partie du magasin où passent peu de clients","le rayon des produits surgelés","la réserve du magasin"],0],
+   ["Une zone froide, c'est…",["le rayon des boissons fraîches","une partie du magasin où passent peu de clients","l'entrée du magasin","la zone des caisses"],1],
+   ["Où se trouve en général la zone chaude ?",["Au fond, à gauche","Dans la réserve","Côté entrée et à droite","Sur le parking"],2],
+   ["Qu'est-ce qui sépare la zone chaude de la zone froide ?",["L'allée périphérique","Une ligne diagonale imaginaire","Les caisses","Le mur de la réserve"],1],
+   ["En entrant dans un magasin, le client se dirige naturellement…",["vers la droite","vers la gauche","tout droit vers le fond","directement vers les caisses"],0],
+   ["Dans le magasin, le client circule en général…",["dans le sens inverse des aiguilles d'une montre","dans le sens des aiguilles d'une montre","en zigzag d'un mur à l'autre","sans aucune règle"],0],
+   ["Quels produits place-t-on plutôt en zone chaude ?",["Les produits lourds et volumineux","Les promotions et les achats d'impulsion","Le surstock","Les produits que le client cherche exprès"],1],
+   ["Pour réchauffer une zone froide, on y place…",["des produits que le client vient chercher exprès (ex. : lave-linge)","des cartons vides","rien du tout","les petits accessoires d'impulsion"],0],
+   ["Pourquoi place-t-on au fond du magasin des produits que le client vient chercher exprès ?",["Pour que le client traverse le magasin et voie d'autres produits","Pour les cacher aux clients","Parce que le fond du magasin est plus propre","Pour vider la réserve plus vite"],0],
+   ["L'allée qui fait le tour du magasin, le long des murs, s'appelle…",["l'allée principale","l'allée secondaire","l'allée périphérique","l'allée de réserve"],2],
+   ["L'allée qui part de l'entrée, va vers le fond et traverse le magasin s'appelle…",["l'allée principale (ou centrale)","l'allée périphérique","l'allée secondaire","l'allée de service"],0],
+   ["Les allées qui partent de l'allée principale et mènent au cœur des rayons s'appellent…",["les allées périphériques","les allées secondaires","les allées centrales","les allées de secours"],1]
+  ]},
+ {id:"e2", tab:"Espace 2", theme:"Espace de vente", titre:"2 · J'applique : le plan du magasin", type:"plan", pts:1.5,
+  consigne:"Glisse chaque étiquette au bon endroit sur le plan du magasin Boulanger, puis clique sur Vérifier. (Sur tablette : touche une étiquette, puis touche la case.)",
+  chips:[["peri","Allée périphérique"],["princ","Allée principale (centrale)"],["sec","Allée secondaire"],["chaud","Zone chaude"],["froid","Zone froide"],["sens","Sens de circulation"]],
+  targets:[["peri",56,29.6,20,5.4],["princ",50,58,19,5.4],["sec",33.6,44.4,20,5.4],["chaud",75,58,17,5.4],["froid",11,58,16,5.4],["sens",75,75.6,22,5.4]]},
+ {id:"e3", tab:"Espace 3", theme:"Espace de vente", titre:"3 · J'applique : zone chaude ou zone froide ?", type:"tri", pts:1,
+  ctx:"Tu es en immersion chez Boulanger Angoulins. Le responsable prépare le nouveau plan du magasin et te demande ton avis.",
+  consigne:"Glisse chaque produit dans la zone où le magasin a intérêt à le placer, puis clique sur Vérifier. Pense à la règle : en zone chaude, ce qui s'achète sur un coup de cœur ; en zone froide, ce que le client vient chercher exprès.",
+  bins:[["chaud","Zone chaude (entrée, à droite)"],["froid","Zone froide (fond, à gauche)"]],
+  chips:[["z1","Écouteurs en promotion à 9,99 €","chaud"],["z2","Lave-linge","froid"],["z3","Nouveau smartphone qui vient de sortir","chaud"],["z4","Réfrigérateurs américains","froid"],["z5","Piles et câbles à petit prix","chaud"],["z6","Fours encastrables","froid"],["z7","Opération « Rentrée » avec stop-rayons","chaud"],["z8","Lave-vaisselle","froid"],["z9","Accessoires de manette de jeu (achat d'impulsion)","chaud"],["z10","Congélateurs coffres","froid"]]},
+ {id:"e4", tab:"Espace 4", theme:"Espace de vente", titre:"4 · Je raisonne : cas chez Boulanger", type:"qcm", pts:2, mel:true,
+  consigne:"Lis chaque situation, puis réponds aux deux questions : d'abord le problème, ensuite la bonne décision.",
+  items:[
+   ["Dans quelle zone se trouve ce rayon ?",["Dans la zone froide","Dans la zone chaude","Dans la zone des caisses","Dans l'allée principale"],0,null,"Le rayon des fours est au fond du magasin, à gauche. Le responsable remarque que très peu de clients y passent."],
+   ["Que proposes-tu pour y attirer les clients ?",["Y placer des produits que le client vient chercher exprès, comme les lave-linge","Y entreposer les cartons du surstock","Retirer le panneau qui indique le rayon","Fermer l'allée qui y mène"],0,null,"Le rayon des fours est au fond du magasin, à gauche. Le responsable remarque que très peu de clients y passent."],
+   ["Où installer la tête de gondole de l'opération ?",["Dans l'allée principale, côté entrée à droite","Au fond du magasin, dans une allée secondaire","Dans la réserve","Devant une sortie de secours"],0,null,"Une opération « -30 % sur les casques audio » commence samedi. Il faut que le plus de clients possible la voient."],
+   ["Quelle information doit obligatoirement accompagner l'annonce « -30 % » ?",["Le prix de référence : le prix le plus bas des 30 derniers jours","Le prix d'achat du magasin","Le nom du fournisseur","La marge du magasin"],0,null,"Une opération « -30 % sur les casques audio » commence samedi. Il faut que le plus de clients possible la voient."],
+   ["Quel est le problème ?",["L'allée n'est pas dégagée : la circulation et la sécurité ne sont pas assurées","Le prix des produits n'est pas affiché","La PLV du rayon est trop petite","Les produits sont mal implantés"],0,null,"Une cliente en fauteuil roulant ne peut pas avancer dans une allée secondaire : une palette de cartons la bloque."],
+   ["Que fais-tu en premier ?",["Je dégage l'allée et je range la palette en réserve","J'attends la fin de la journée pour ranger","Je demande à la cliente de faire le tour","Je pose une PLV sur la palette"],0,null,"Une cliente en fauteuil roulant ne peut pas avancer dans une allée secondaire : une palette de cartons la bloque."],
+   ["Quel est le problème ?",["Ces produits sont au niveau le moins vendeur : le client les voit peu","Ces produits sont trop visibles","Ces produits sont trop près des caisses","Il n'y a aucun problème"],0,null,"Dans le rayon des cafetières, les modèles que le magasin veut vendre en priorité sont rangés sur l'étagère du bas, au ras du sol."],
+   ["Où faut-il les placer ?",["Au niveau des yeux","En casquette, tout en haut","Au sol, derrière les autres modèles","Dans la réserve"],0,null,"Dans le rayon des cafetières, les modèles que le magasin veut vendre en priorité sont rangés sur l'étagère du bas, au ras du sol."]
+  ]},
+
+ /* =========================== THÈME 2 · L'IMPLANTATION =========================== */
+ {id:"m1", tab:"Implantation 1", theme:"Implantation et niveaux", titre:"5 · Je sais : le vocabulaire", type:"qcm", pts:2, mel:true,
+  consigne:"Lis chaque question et choisis la bonne réponse, puis clique sur Valider.",
+  items:[
+   ["Implanter des produits, c'est…",["fixer leur prix","choisir la place de chaque produit dans le rayon","commander les produits","nettoyer le rayon"],1],
+   ["Dans une implantation verticale…",["chaque famille de produits va du haut en bas du rayon","chaque famille occupe une étagère","les produits sont rangés par prix","les produits sont au sol"],0],
+   ["Dans une implantation horizontale…",["chaque famille va du haut en bas","chaque famille occupe une étagère, sur toute la longueur","toutes les marques sont séparées","les produits sont en vrac"],1],
+   ["Quelle implantation est la plus utilisée ?",["L'horizontale","La verticale","Le vrac","Aucune"],1],
+   ["Le client compare surtout les prix et les modèles. On implante plutôt…",["par marque","par famille","au hasard","en réserve"],1],
+   ["Le client cherche une marque précise. On implante plutôt…",["par famille","par prix","par marque","horizontalement"],2],
+   ["Quel est le niveau de présentation le plus vendeur ?",["Le sol","La casquette","Le niveau des yeux","Le niveau des genoux"],2],
+   ["Où place-t-on les produits lourds ou volumineux ?",["Au niveau du sol","Au niveau des yeux","En casquette","Au niveau des mains"],0],
+   ["Que place-t-on en casquette (tout en haut) ?",["Les nouveautés","Le surstock et la signalétique","Les produits pour enfants","Les produits lourds"],1],
+   ["Le niveau des genoux est aussi…",["le niveau le plus vendeur","le niveau des yeux d'un enfant","le niveau du surstock","le niveau des caisses"],1],
+   ["Le facing, c'est…",["le nombre de produits identiques visibles en façade du rayon","le prix du produit le plus cher","le nombre de produits en réserve","le nombre de clients dans le rayon"],0],
+   ["Pourquoi avance-t-on les produits au bord de l'étagère avant l'ouverture ?",["Pour que le rayon paraisse plein et bien rangé","Pour cacher les étiquettes de prix","Pour gagner de la place en réserve","Pour que le client ne les touche pas"],0]
+  ]},
+ {id:"m2", tab:"Implantation 2", theme:"Implantation et niveaux", titre:"6 · J'applique : je reconnais l'implantation", type:"qcm", pts:2,
+  consigne:"Observe chaque rayon ou lis chaque situation chez Boulanger, puis choisis le type d'implantation.",
+  items:[
+   ["Quel type d'implantation vois-tu ? (Aspi. = aspirateurs, Café = cafetières, Fer = fers à repasser)",IMPL,0,gV],
+   ["Quel type d'implantation vois-tu ?",IMPL,1,gH],
+   ["Tous les produits de ce meuble sont de la même marque. Quel type d'implantation ?",IMPL,2,gM],
+   ["Tous les aspirateurs sont ensemble, toutes marques mélangées. Quel type d'implantation ?",IMPL,3,gF],
+   ["Les cafetières occupent toute l'étagère du haut, les bouilloires toute l'étagère du milieu et les grille-pain toute l'étagère du bas.",IMPL,1],
+   ["Dans le rayon lave-linge, toutes les marques sont rangées ensemble pour que le client compare les modèles.",IMPL,3],
+   ["Une console de jeux a son propre meuble, aux couleurs du fabricant, avec ses manettes et ses jeux.",IMPL,2],
+   ["Dans le rayon des bouilloires, chaque modèle est rangé en colonne, de l'étagère du haut jusqu'en bas.",IMPL,0]
+  ]},
+ {id:"m3", tab:"Implantation 3", theme:"Implantation et niveaux", titre:"7 · J'applique : je place au bon niveau", type:"niveaux", pts:2,
+  consigne:"Glisse chaque produit sur la bonne étagère du rayon, puis clique sur Vérifier. Pense au poids, à ce que le magasin veut vendre, aux achats d'impulsion, aux enfants et au surstock.",
+  niveaux:[["casq","Casquette"],["yeux","Niveau des yeux"],["mains","Niveau des mains"],["genoux","Niveau des genoux"],["sol","Niveau du sol"]],
+  chips:[["p1","Lave-linge 9 kg","lavelinge","sol"],["p2","Purificateur d'air (15 kg)","purif","sol"],["p3","Nouvelle machine à café à mettre en avant","cafe","yeux"],["p4","Casque audio en promotion","casquePromo","yeux"],["p5","Piles à 4,99 €","piles","mains"],["p6","Écouteurs à petit prix","ecouteurs","mains"],["p7","Casque audio pour enfant","casqueEnfant","genoux"],["p8","Robot jouet","robot","genoux"],["p9","Surstock de cafetières","carton","casq"],["p10","Surstock de bouilloires","carton","casq"]]},
+
+ /* =========================== THÈME 3 · ILV, PLV ET ÉTIQUETAGE =========================== */
+ {id:"p1", tab:"ILV-PLV 1", theme:"ILV, PLV et étiquetage", titre:"8 · Je sais : le vocabulaire", type:"qcm", pts:1.5, mel:true,
+  consigne:"Lis chaque question et choisis la bonne réponse, puis clique sur Valider.",
+  items:[
+   ["L'ILV (information sur le lieu de vente) sert à…",["informer et orienter le client","faire de la publicité pour une marque","encaisser le client","ranger la réserve"],0],
+   ["La PLV (publicité sur le lieu de vente) sert à…",["indiquer les sorties de secours","attirer l'attention et donner envie d'acheter","afficher les horaires","compter les clients"],1],
+   ["Un panneau suspendu « Télévision » au-dessus du rayon, c'est…",["de la PLV","de l'ILV","une étiquette énergie","un antivol"],1],
+   ["Un stop-rayon « -20 % sur les cafetières », c'est…",["de l'ILV","de la PLV","un plan du magasin","une fiche produit"],1],
+   ["Une flèche « Caisses » ou « Service après-vente », c'est…",["de l'ILV","de la PLV","une étiquette de prix","un stop-rayon"],0],
+   ["Un présentoir en carton aux couleurs d'une marque, en bout de rayon, c'est…",["de l'ILV","de la PLV","de la signalétique de sécurité","une étiquette de prix"],1],
+   ["Le prix affiché pour le client doit être…",["en euros hors taxes (HT)","en euros toutes taxes comprises (TTC)","donné seulement si le client le demande","écrit au dos du produit"],1],
+   ["Qu'est-ce qui doit figurer sur une étiquette de prix ?",["Le prix d'achat du magasin","Le nom du produit et son prix TTC en euros","La marge du magasin","Le nom du vendeur"],1],
+   ["Le prix au kilo sert à…",["connaître le poids du produit","comparer le prix de produits de tailles différentes","calculer la TVA","connaître le prix d'achat"],1],
+   ["Une annonce de réduction (« -30 % ») doit aussi indiquer…",["le prix le plus bas pratiqué pendant les 30 jours avant la promotion","le prix d'un concurrent","la marge du magasin","rien de plus"],0],
+   ["Une PLV montre une famille très réaliste créée par une IA. Que faut-il faire ?",["Rien, c'est autorisé sans rien dire","Écrire de façon visible « Image générée par IA »","Cacher l'image","Écrire le nom du logiciel en tout petit"],1],
+   ["Avant l'ouverture, que doit-on vérifier ?",["Que des cartons sont prêts dans les allées","Que les promotions terminées sont toujours affichées","Que les allées et les sorties de secours sont dégagées","Que les appareils de démonstration sont éteints"],2]
+  ]},
+ {id:"p2", tab:"ILV-PLV 2", theme:"ILV, PLV et étiquetage", titre:"9 · J'applique : ILV ou PLV ?", type:"tri", pts:1,
+  ctx:"Avant l'opération « Black Friday », le responsable de Boulanger Angoulins fait l'inventaire de tous les supports installés dans le magasin.",
+  consigne:"Glisse chaque support dans la bonne colonne, puis clique sur Vérifier. Pose-toi la question : ce support informe et oriente (ILV) ou il donne envie d'acheter (PLV) ?",
+  bins:[["ilv","ILV : j'informe et j'oriente"],["plv","PLV : je donne envie d'acheter"]],
+  chips:[["v1","Panneau suspendu « Électroménager »","ilv"],["v2","Présentoir en carton aux couleurs d'une marque","plv"],["v3","Plan du magasin à l'entrée","ilv"],["v4","Stop-rayon « Nouveauté »","plv"],["v5","Flèche « Caisses »","ilv"],["v6","Kakémono d'une marque de téléviseurs","plv"],["v7","Panneau « Retrait des commandes internet »","ilv"],["v8","Écran qui diffuse une publicité pour un smartphone","plv"],["v9","Affiche des horaires d'ouverture","ilv"],["v10","Autocollant au sol « -20 % sur les aspirateurs »","plv"]]},
+ {id:"p3", tab:"ILV-PLV 3", theme:"ILV, PLV et étiquetage", titre:"10 · J'applique : je remplis l'étiquette", type:"etiquette", pts:1.5,
+  consigne:"Lis la fiche du produit. Écris dans chaque case de l'étiquette la bonne information, puis clique sur Vérifier. Attention : une information de la fiche ne doit pas apparaître sur l'étiquette, et tu dois calculer le prix au kilo.",
+  ctx:"Tu es en PFMP dans une épicerie fine du quartier des Minimes, à La Rochelle. Ton tuteur te demande de préparer l'étiquette d'un nouveau produit avant l'ouverture.",
+  fiche:["Produit : café en grains pur arabica, marque Kerlux","Poids net : 500 g","Prix de vente TTC : 6,90 €","Prix d'achat HT : 3,10 €","Code fournisseur : KX-0452"],
+  champs:[["nom","Nom du produit","grand",v=>/caf/.test(v),"Café en grains"],["qte","Poids net","",v=>["500g","0.5kg","0.500kg","500grammes"].includes(v),"500 g"],["prix","Prix de vente TTC (en €)","prix",v=>["6.90","6.9"].includes(v),"6,90 €"],["kilo","Prix au kilo (€ / kg)","",v=>["13.80","13.8"].includes(v.replace(/\/kg|lekilogramme|lekilo|lekg|parkg|parkilo|kg/g,"")),"13,80 € le kg"]]},
+ {id:"p4", tab:"ILV-PLV 4", theme:"ILV, PLV et étiquetage", titre:"11 · Je calcule : prix à l'unité et prix de référence", type:"calcul", pts:2,
+  ctx:"Tu prépares les étiquettes de la semaine et l'annonce d'une promotion.",
+  consigne:"Lis chaque question, calcule, puis écris ta réponse dans la case (arrondie au centime). Clique sur Vérifier mes réponses.",
+  items:[
+   ["c1","Un bidon de lessive de 2 litres coûte 11,90 €. Quel est son prix au litre ?",5.95,"€ le litre","11,90 ÷ 2 = 5,95 € le litre."],
+   ["c2","Un paquet de café moulu de 250 g coûte 3,40 €. Quel est son prix au kilo ?",13.60,"€ le kg","250 g = 0,25 kg ; 3,40 ÷ 0,25 = 13,60 € le kg."],
+   ["c3","Une boîte de thé de 100 g coûte 4,50 €. Quel est son prix au kilo ?",45,"€ le kg","100 g = 0,1 kg ; 4,50 ÷ 0,1 = 45,00 € le kg."],
+   ["c6","Pendant les 30 derniers jours, un casque audio a été vendu 89 €, puis 79 €, puis 85 €. Quel est son prix de référence ?",79,"€","Le prix de référence est le prix le plus bas des 30 derniers jours : 79 €."]
+  ]},
+ {id:"p5", tab:"ILV-PLV 5", theme:"ILV, PLV et étiquetage", titre:"12 · Je contrôle : prêt pour l'ouverture ?", type:"tri", pts:1,
+  ctx:"Il est 9 h 15 chez Boulanger Angoulins. Le magasin ouvre à 9 h 30. Tu fais le tour des rayons avec la check-list.",
+  consigne:"Pour chaque constat, décide : c'est conforme, ou il faut le corriger avant l'ouverture ? Glisse-le dans la bonne colonne, puis clique sur Vérifier.",
+  bins:[["ok","Conforme : je laisse"],["ko","À corriger avant l'ouverture"]],
+  chips:[["k1","Chaque produit a une étiquette avec son prix TTC","ok"],["k2","Une affiche « -40 % » est encore en place : la promotion est finie depuis hier","ko"],["k3","Le prix en rayon est le même que le prix en caisse","ok"],["k4","Une palette de cartons bloque une allée secondaire","ko"],["k5","Les allées et les sorties de secours sont dégagées","ok"],["k6","Une étiquette affiche un prix hors taxes (HT)","ko"],["k7","La PLV de l'opération en cours est bien installée","ok"],["k8","Une PLV montre une image créée par IA, sans la mention « Image générée par IA »","ko"],["k9","Les produits sont alignés au bord des étagères (facing fait)","ok"],["k10","Un stop-rayon « -30 % » n'indique pas le prix de référence","ko"]]},
+ {id:"p6", tab:"ILV-PLV 6", theme:"ILV, PLV et étiquetage", titre:"13 · J'organise : la check-list d'ouverture", type:"ordre", pts:1,
+  consigne:"Range les actions dans l'ordre chronologique, de la première (1) à la dernière (8), en les glissant dans les cases. Pense à la logique : on remplit, on range, on vérifie les prix, on met à jour la PLV, on dégage, on nettoie, puis on ouvre.",
+  chips:[["o1","Mettre en rayon les produits reçus (réassort)"],["o2","Faire le facing : aligner les produits en façade"],["o3","Vérifier qu'il y a un prix sur chaque produit, le même qu'en caisse"],["o4","Retirer la PLV des promotions terminées"],["o5","Évacuer les cartons et dégager les allées et les sorties de secours"],["o6","Nettoyer les rayons et le sol"],["o7","Allumer les appareils de démonstration et préparer les caisses"],["o8","Ouvrir les portes aux clients"]]}
+];
+/* Mélange stable des réponses (toujours le même ordre pour une question donnée) */
+(function(){ function h(t){ let x=2166136261; for(let i=0;i<t.length;i++){ x^=t.charCodeAt(i); x=Math.imul(x,16777619); } return x>>>0; }
+  LEVELS.forEach(L=>{ if(!L.mel) return; L.items.forEach((q,k)=>{ let r=h(L.id+k+q[0]); const idx=q[1].map((_,j)=>j);
+    for(let i=idx.length-1;i>0;i--){ r=Math.imul(r^(r>>>15),2246822507)>>>0; const j=r%(i+1); [idx[i],idx[j]]=[idx[j],idx[i]]; }
+    const bonne=q[1][q[2]]; q[1]=idx.map(j=>q[1][j]); q[2]=q[1].indexOf(bonne); }); }); })();
+console.assert(Math.abs(LEVELS.reduce((a,L)=>a+L.pts,0)-20)<1e-9, "barème ≠ 20");
+
+const PLAN_SVG = `<svg viewBox="0 0 640 500" width="100%" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fa" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="8" refY="7" orient="auto"><path d="M0 0L14 7L0 14z" fill="#F59E0B"/></marker><marker id="fv" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="8" refY="7" orient="auto"><path d="M0 0L14 7L0 14z" fill="#007A55"/></marker></defs><rect x="20" y="8" width="600" height="60" rx="5" fill="#fff" stroke="#4B5B54" stroke-width="1.6" stroke-dasharray="7 4"/><text x="255" y="35" style="font-family:system-ui,Arial,sans-serif;font-size:15px;font-weight:700;fill:#4B5B54" text-anchor="middle">RÉSERVE — interdite aux clients</text><text x="255" y="55" style="font-family:system-ui,Arial,sans-serif;font-size:12.5px;font-weight:400;fill:#4B5B54" text-anchor="middle">stock · réception des livraisons</text><rect x="505" y="15" width="105" height="46" rx="4" fill="#fff" stroke="#4B5B54" stroke-width="1.4"/><text x="557" y="35" style="font-family:system-ui,Arial,sans-serif;font-size:12.5px;font-weight:700;fill:#4B5B54" text-anchor="middle">Quai de</text><text x="557" y="52" style="font-family:system-ui,Arial,sans-serif;font-size:12.5px;font-weight:700;fill:#4B5B54" text-anchor="middle">livraison</text><rect x="20" y="76" width="600" height="314" rx="6" fill="#fff" stroke="#007A55" stroke-width="2.6"/><rect x="34" y="86" width="180" height="44" rx="4" fill="#fff" stroke="#007A55" stroke-width="1.6"/><text x="124.0" y="113.0" style="font-family:system-ui,Arial,sans-serif;font-size:13px;font-weight:700;fill:#007A55" text-anchor="middle">Gros électroménager</text><rect x="230" y="86" width="180" height="44" rx="4" fill="#fff" stroke="#007A55" stroke-width="1.6"/><text x="320.0" y="113.0" style="font-family:system-ui,Arial,sans-serif;font-size:13px;font-weight:700;fill:#007A55" text-anchor="middle">Cuisson</text><rect x="426" y="86" width="180" height="44" rx="4" fill="#fff" stroke="#007A55" stroke-width="1.6"/><text x="516.0" y="113.0" style="font-family:system-ui,Arial,sans-serif;font-size:13px;font-weight:700;fill:#007A55" text-anchor="middle">Maison connectée</text><rect x="28" y="160" width="84" height="110" rx="4" fill="#fff" stroke="#007A55" stroke-width="1.6"/><text x="70.0" y="220.0" style="font-family:system-ui,Arial,sans-serif;font-size:13px;font-weight:700;fill:#007A55" text-anchor="middle">Gaming</text><rect x="528" y="160" width="84" height="110" rx="4" fill="#fff" stroke="#007A55" stroke-width="1.6"/><text x="570.0" y="220.0" style="font-family:system-ui,Arial,sans-serif;font-size:13px;font-weight:700;fill:#007A55" text-anchor="middle">TV et son</text><rect x="140" y="168" width="160" height="40" rx="4" fill="#fff" stroke="#007A55" stroke-width="1.6"/><text x="220.0" y="193.0" style="font-family:system-ui,Arial,sans-serif;font-size:13px;font-weight:700;fill:#007A55" text-anchor="middle">Petit électroménager</text><rect x="340" y="168" width="160" height="40" rx="4" fill="#fff" stroke="#007A55" stroke-width="1.6"/><text x="420.0" y="193.0" style="font-family:system-ui,Arial,sans-serif;font-size:13px;font-weight:700;fill:#007A55" text-anchor="middle">Téléphonie</text><rect x="140" y="236" width="160" height="40" rx="4" fill="#fff" stroke="#007A55" stroke-width="1.6"/><text x="220.0" y="261.0" style="font-family:system-ui,Arial,sans-serif;font-size:13px;font-weight:700;fill:#007A55" text-anchor="middle">Informatique</text><rect x="340" y="236" width="160" height="40" rx="4" fill="#fff" stroke="#007A55" stroke-width="1.6"/><text x="420.0" y="261.0" style="font-family:system-ui,Arial,sans-serif;font-size:13px;font-weight:700;fill:#007A55" text-anchor="middle">Accessoires</text><rect x="130" y="322" width="150" height="40" rx="4" fill="#fff" stroke="#007A55" stroke-width="1.6"/><text x="205" y="347" style="font-family:system-ui,Arial,sans-serif;font-size:13px;font-weight:700;fill:#007A55" text-anchor="middle">Caisses · sortie</text><rect x="436" y="320" width="170" height="40" rx="4" fill="#fff" stroke="#007A55" stroke-width="1.6"/><text x="521" y="345" style="font-family:system-ui,Arial,sans-serif;font-size:13px;font-weight:700;fill:#007A55" text-anchor="middle">Accueil · SAV</text><rect x="295" y="382" width="50" height="16" fill="#fff" stroke="#007A55" stroke-width="2.2"/><text x="320" y="420" style="font-family:system-ui,Arial,sans-serif;font-size:14px;font-weight:700;fill:#007A55" text-anchor="middle">ENTRÉE</text><path d="M320 372 L590 372 L590 148 L122 148 L122 314" fill="none" stroke="#F59E0B" stroke-width="3.4" stroke-dasharray="10 6" marker-end="url(#fa)"/><path d="M320 372 L320 158" fill="none" stroke="#007A55" stroke-width="4" marker-end="url(#fv)"/><path d="M305 222 L126 222 M335 222 L518 222" fill="none" stroke="#0E9BC4" stroke-width="2.4" stroke-dasharray="3 4"/><rect x="20" y="430" width="600" height="64" rx="5" fill="#fff" stroke="#4B5B54" stroke-width="1.4"/><path d="M40 438 L40 468" stroke="#4B5B54" stroke-width="1.2"/><path d="M81 438 L81 468" stroke="#4B5B54" stroke-width="1.2"/><path d="M122 438 L122 468" stroke="#4B5B54" stroke-width="1.2"/><path d="M163 438 L163 468" stroke="#4B5B54" stroke-width="1.2"/><path d="M204 438 L204 468" stroke="#4B5B54" stroke-width="1.2"/><path d="M245 438 L245 468" stroke="#4B5B54" stroke-width="1.2"/><path d="M409 438 L409 468" stroke="#4B5B54" stroke-width="1.2"/><path d="M450 438 L450 468" stroke="#4B5B54" stroke-width="1.2"/><path d="M491 438 L491 468" stroke="#4B5B54" stroke-width="1.2"/><path d="M532 438 L532 468" stroke="#4B5B54" stroke-width="1.2"/><path d="M573 438 L573 468" stroke="#4B5B54" stroke-width="1.2"/><text x="320" y="486" style="font-family:system-ui,Arial,sans-serif;font-size:14px;font-weight:700;fill:#4B5B54" text-anchor="middle">PARKING · abords du magasin</text></svg>`;
+
+/* ---------------------------------------------------------------- état */
+let S = null;            // état de l'élève
+let cur = "e1";
+let selChip = null;
+function nouvelEtat(p,i){ return {prenom:p, initiale:i, debut:new Date().toISOString(), it:{}, place:{}, sec:0}; }
+function key(){ return "s5eval_" + (S.prenom+"_"+S.initiale).toLowerCase(); }
+function save(){ store(key(), S); store("s5eval_last", {p:S.prenom,i:S.initiale}); planifierEnvoi(); }
+function itm(lv,id){ S.it[lv]=S.it[lv]||{}; S.it[lv][id]=S.it[lv][id]||{t:0,done:false,ok:false}; return S.it[lv][id]; }
+function nItems(L){ return ids(L).length; }
+function ids(L){ if(L.type==="qcm") return L.items.map((_,i)=>"i"+i); if(L.type==="etiquette") return L.champs.map(c=>c[0]); if(L.type==="calcul") return L.items.map(c=>c[0]); return L.chips.map(c=>c[0]); }
+function score(L){ let s=0, d=0; ids(L).forEach(id=>{ const o=(S.it[L.id]||{})[id]; if(o&&o.done){ d++; if(o.ok) s+=COEF[o.t-1]; } }); return {pc:Math.round(100*s/nItems(L)), fait:d, n:nItems(L)}; }
+function ptsL(L){ let s=0; ids(L).forEach(id=>{ const o=(S.it[L.id]||{})[id]; if(o&&o.done&&o.ok) s+=COEF[o.t-1]; }); return L.pts*s/nItems(L); }
+function noteG(){ const t=LEVELS.reduce((a,L)=>a+ptsL(L),0); return Math.round(t*10)/10; }
+const vir = x => String(Math.round(x*100)/100).replace(".",",");
+function valide(lv,id,ok){ const o=itm(lv,id); if(o.done) return; o.t++; if(ok){o.ok=true;o.done=true;} else if(o.t>=MAX){o.done=true;} }
+
+/* ---------------------------------------------------------------- navigation */
+function renderNav(){
+  let h="", th="";
+  LEVELS.forEach(L=>{ if(th && L.theme!==th) h+='<span class="sep"></span>'; th=L.theme;
+    const sc=score(L); h+=`<button class="lv ${L.id===cur?"on":""}" data-lv="${L.id}" title="${esc(L.theme+" — "+L.titre)}">${esc(L.tab)}<span class="pc">${sc.pc} % · ${sc.fait}/${sc.n}</span></button>`; });
+  $("#nav").innerHTML=h;
+  $("#nav").querySelectorAll(".lv").forEach(b=>b.onclick=()=>{cur=b.dataset.lv;selChip=null;render();});
+  $("#noteG").textContent = vir(noteG())+" / 20";
+}
+function render(){ renderNav(); const L=LEVELS.find(x=>x.id===cur); const sc=score(L);
+  let h=`<div class="carte"><h2>${esc(L.tab)} · ${esc(L.titre.replace(/^\d+ · /,""))}<span class="bareme">${vir(L.pts)} pt${L.pts>1?"s":""} sur 20</span></h2><div class="barre"><i style="width:${sc.pc}%"></i></div><p class="essais">Réussite : <b>${sc.pc} %</b> · ${sc.fait}/${sc.n} terminés · points obtenus : <b>${vir(ptsL(L))} / ${vir(L.pts)}</b> · 3 essais par question (100 % au 1er essai, 60 % au 2e, 30 % au 3e).</p>`;
+  if(L.ctx) h+=`<div class="ctx"><b>Situation.</b> ${esc(L.ctx)}</div>`;
+  if(L.rappel) h+=`<div class="rappel"><b class="ct">Rappel de méthode.</b> ${L.rappel}</div>`;
+  const k=LEVELS.indexOf(L);
+  h+=`<div class="consigne"><b class="ct">Consigne.</b> ${esc(L.consigne)}</div><div id="zone"></div>
+  <div class="bas" style="justify-content:space-between;border-top:2px solid #CBEBDD;padding-top:12px">${k>0?`<button class="btn" data-go="${LEVELS[k-1].id}">← ${esc(LEVELS[k-1].tab)}</button>`:"<span></span>"}${k<LEVELS.length-1?`<button class="btn plein" data-go="${LEVELS[k+1].id}">${esc(LEVELS[k+1].tab)} →</button>`:`<button class="btn plein" data-go="envoi">Envoyer mes résultats</button>`}</div></div>`;
+  $("#main").innerHTML=h;
+  ({qcm:rQcm, plan:rPlan, niveaux:rNiv, ordre:rOrdre, etiquette:rEtiq, tri:rTri, calcul:rCalc})[L.type](L);
+  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{ if(b.dataset.go==="envoi") return $("#bEnvoyer").click(); cur=b.dataset.go; selChip=null; render(); });
+  window.scrollTo({top:0});
+}
+
+/* ---------------------------------------------------------------- QCM */
+function rQcm(L){
+  const z=$("#zone"); let h="";
+  L.items.forEach((q,i)=>{ const o=itm(L.id,"i"+i), tried=(o.faux||[]);
+    if(q[4] && (i===0 || L.items[i-1][4]!==q[4])) h+=`<div class="ctx"><b>Situation.</b> ${esc(q[4])}</div>`;
+    h+=`<div class="q" data-i="${i}"><div><span class="num">${i+1}.</span> ${esc(q[0])}</div>${q[3]?`<div class="img">${q[3]}</div>`:""}<div class="opts">`;
+    q[1].forEach((r,j)=>{ let c=""; if(o.done&&j===q[2]) c="bon"; else if(tried.includes(j)) c="faux";
+      h+=`<button class="opt ${c}" data-j="${j}" ${o.done||tried.includes(j)?"disabled":""}>${String.fromCharCode(65+j)}. ${esc(r)}</button>`; });
+    h+=`</div>`;
+    if(o.done) h+= o.ok?`<p class="fb ok">Bravo ! Réussi au ${o.t}${o.t===1?"er":"e"} essai.</p>`:`<p class="fb cor">3 essais utilisés. La bonne réponse est : ${String.fromCharCode(65+q[2])}. ${esc(q[1][q[2]])}</p>`;
+    else h+=`<div class="bas"><button class="btn plein val" disabled>Valider</button><span class="essais">Essai ${o.t+1} sur 3</span>${o.t?'<span class="fb ko">Ce n\'est pas ça, réessaie.</span>':""}</div>`;
+    h+=`</div>`; });
+  z.innerHTML=h;
+  z.querySelectorAll(".q").forEach(div=>{ const i=+div.dataset.i; let choix=null;
+    div.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ div.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); choix=+b.dataset.j; const v=div.querySelector(".val"); if(v) v.disabled=false; });
+    const v=div.querySelector(".val"); if(v) v.onclick=()=>{ if(choix===null) return; const o=itm(L.id,"i"+i); const ok=choix===L.items[i][2]; if(!ok){o.faux=o.faux||[];o.faux.push(choix);} valide(L.id,"i"+i,ok); save(); const y=window.scrollY; render(); window.scrollTo({top:y}); };
+  });
+}
+
+/* ---------------------------------------------------------------- glisser-déposer générique */
+function chipHTML(L,c){ const o=itm(L.id,c[0]); const cls=o.done?(o.ok?"bon":"cor"):""; 
+  if(L.type==="niveaux") return `<span class="chip prod ${cls}" data-c="${c[0]}">${P[c[2]]}<span>${esc(c[1])}</span></span>`;
+  return `<span class="chip ${cls}" data-c="${c[0]}">${esc(c[1])}</span>`; }
+function answerOf(L,c){ if(L.type==="plan") return c[0]; if(L.type==="niveaux") return c[3]; if(L.type==="tri") return c[2]; return "s"+(L.chips.findIndex(k=>k[0]===c[0])+1); }
+function placeOf(L,id){ const o=itm(L.id,id); if(o.done && !o.ok) return answerOf(L,L.chips.find(c=>c[0]===id)); if(o.done&&o.ok) return answerOf(L,L.chips.find(c=>c[0]===id)); return (S.place[L.id]||{})[id]||null; }
+function setPlace(L,id,t){ S.place[L.id]=S.place[L.id]||{}; if(t && L.type!=="niveaux" && L.type!=="tri"){ for(const k in S.place[L.id]) if(S.place[L.id][k]===t && k!==id && !itm(L.id,k).done) delete S.place[L.id][k]; }
+  if(t) S.place[L.id][id]=t; else delete S.place[L.id][id]; save(); }
+function remplir(L){ // met les étiquettes dans la banque ou dans les cases
+  const bank=$("#banque"); bank.innerHTML=""; document.querySelectorAll("#zone .drop").forEach(d=>{ d.querySelectorAll(".chip").forEach(x=>x.remove()); });
+  let enBanque=0;
+  (L.aff||L.chips).forEach(c=>{ const t=placeOf(L,c[0]); const tmp=document.createElement("div"); tmp.innerHTML=chipHTML(L,c); const el=tmp.firstChild;
+    const d=t?document.querySelector(`#zone .drop[data-t="${t}"]`):null; if(d){ const ph=d.querySelector(".ph"); if(ph) ph.classList.add("hidden"); d.appendChild(el);} else { bank.appendChild(el); enBanque++; } });
+  document.querySelectorAll("#zone .drop").forEach(d=>{ const ph=d.querySelector(".ph"); if(ph) ph.classList.toggle("hidden", !!d.querySelector(".chip")); });
+  if(!enBanque) bank.innerHTML='<span class="vide">Toutes les étiquettes sont placées.</span>';
+  brancher(L);
+}
+function brancher(L){
+  document.querySelectorAll("#zone .chip").forEach(el=>{ const id=el.dataset.c; if(itm(L.id,id).done) return;
+    el.addEventListener("pointerdown",ev=>{ ev.preventDefault(); const x0=ev.clientX,y0=ev.clientY; let ghost=null;
+      const mv=e=>{ if(!ghost && Math.hypot(e.clientX-x0,e.clientY-y0)>6){ ghost=el.cloneNode(true); ghost.classList.add("ghost"); document.body.appendChild(ghost); el.style.opacity=.35; }
+        if(ghost){ ghost.style.left=e.clientX+"px"; ghost.style.top=e.clientY+"px"; document.querySelectorAll(".drop.hov").forEach(d=>d.classList.remove("hov")); const u=document.elementFromPoint(e.clientX,e.clientY); const d=u&&u.closest(".drop"); if(d) d.classList.add("hov"); } };
+      const up=e=>{ document.removeEventListener("pointermove",mv); document.removeEventListener("pointerup",up); document.querySelectorAll(".drop.hov").forEach(d=>d.classList.remove("hov"));
+        if(ghost){ ghost.remove(); el.style.opacity=1; const u=document.elementFromPoint(e.clientX,e.clientY); const d=u&&u.closest(".drop"), b=u&&u.closest("#banque");
+          if(d){ setPlace(L,id,d.dataset.t); } else if(b){ setPlace(L,id,null); } selChip=null; remplir(L); }
+        else { selChip = selChip===id?null:id; document.querySelectorAll("#zone .chip").forEach(c=>c.classList.toggle("sel", c.dataset.c===selChip)); } };
+      document.addEventListener("pointermove",mv); document.addEventListener("pointerup",up); });
+  });
+  document.querySelectorAll("#zone .drop").forEach(d=>d.onclick=e=>{ if(!selChip || e.target.closest(".chip")) return; setPlace(L,selChip,d.dataset.t); selChip=null; remplir(L); });
+  $("#banque").onclick=e=>{ if(!selChip || e.target.closest(".chip")) return; setPlace(L,selChip,null); selChip=null; remplir(L); };
+}
+function verifierDD(L){
+  const restants=L.chips.filter(c=>!itm(L.id,c[0]).done);
+  if(restants.some(c=>!placeOf(L,c[0]))){ $("#msgDD").className="fb ko"; $("#msgDD").textContent="Place d'abord toutes les étiquettes."; return; }
+  let faux=0;
+  restants.forEach(c=>{ const t=placeOf(L,c[0]), ok=t===answerOf(L,c); if(!ok){ const o=itm(L.id,c[0]); o.faux=o.faux||[]; o.faux.push(t); } valide(L.id,c[0],ok); if(!ok){ faux++; setPlace(L,c[0],null); } });
+  save(); render();
+  const reste=L.chips.filter(c=>!itm(L.id,c[0]).done).length;
+  $("#msgDD").className= reste?"fb ko":"fb ok";
+  $("#msgDD").textContent = reste? `${faux} étiquette(s) mal placée(s) : elles sont revenues dans la banque. Réessaie.` : "Activité terminée ! Les étiquettes en vert sont réussies ; en orange, la correction après 3 essais.";
+}
+function piedDD(L){ return `<div class="bas"><button class="btn plein" id="bVerif">Vérifier</button><span id="msgDD" class="fb"></span></div><p class="legende">Vert = réussi · Orange = correction donnée après 3 essais.</p>`; }
+function rPlan(L){
+  let h=`<div id="banque" class="banque drop-bank"></div><div class="plan">${PLAN_SVG}`;
+  L.targets.forEach(t=>{ h+=`<div class="drop" data-t="${t[0]}" style="left:${t[1]-t[3]/2}%;top:${t[2]-t[4]/2}%;width:${t[3]}%;min-height:${t[4]}%"><span class="ph">?</span></div>`; });
+  h+=`</div>`+piedDD(L); $("#zone").innerHTML=h; remplir(L); $("#bVerif").onclick=()=>verifierDD(L);
+}
+function rNiv(L){
+  let h=`<div id="banque" class="banque"></div><div class="gond">`;
+  L.niveaux.forEach(n=>{ h+=`<div class="niv">${esc(n[1])}</div><div class="drop" data-t="${n[0]}"></div>`; });
+  h+=`</div>`+piedDD(L); $("#zone").innerHTML=h; remplir(L); $("#bVerif").onclick=()=>verifierDD(L);
+}
+function rOrdre(L){
+  if(!L.aff) L.aff=[3,0,6,1,7,4,2,5].map(i=>L.chips[i]);
+  let h=`<div id="banque" class="banque"></div><div class="ordre">`;
+  for(let i=1;i<=8;i++) h+=`<div class="slot"><span class="n">${i}</span><div class="drop" data-t="s${i}"><span class="ph legende">Glisse une action ici</span></div></div>`;
+  h+=`</div>`+piedDD(L); $("#zone").innerHTML=h; remplir(L); $("#bVerif").onclick=()=>verifierDD(L);
+}
+
+function rTri(L){
+  let h=`<div id="banque" class="banque"></div><div class="bins">`;
+  L.bins.forEach(b=>{ h+=`<div class="bin"><h3>${esc(b[1])}</h3><div class="drop" data-t="${b[0]}"></div></div>`; });
+  h+=`</div>`+piedDD(L); $("#zone").innerHTML=h; remplir(L); $("#bVerif").onclick=()=>verifierDD(L);
+}
+
+/* ---------------------------------------------------------------- calculs */
+function nombre(v){ const m=String(v).replace(/\s/g,"").replace(",",".").match(/-?\d+(\.\d+)?/); return m?parseFloat(m[0]):NaN; }
+function rCalc(L){
+  let h=`<div class="calc">`;
+  L.items.forEach((c,k)=>{ const o=itm(L.id,c[0]); const cls=o.done?(o.ok?"bon":"cor"):(o.t?"ko":"");
+    h+=`<div class="l"><div><span class="num" style="font-weight:700;color:var(--v)">${k+1}.</span> ${esc(c[1])}</div><div class="saisie"><input id="f_${c[0]}" inputmode="decimal" autocomplete="off" class="${cls}" value="${esc(o.done&&!o.ok?vir(c[2]):(o.v||""))}" ${o.done?"disabled":""}><b>${esc(c[3])}</b>
+    <span class="essais">${o.done?(o.ok?"Réussi au "+o.t+(o.t===1?"er":"e")+" essai":"Correction après 3 essais"):"Essai "+(o.t+1)+" sur 3"}</span></div>
+    ${o.done&&!o.ok&&c[4]?`<p class="fb cor">${esc(c[4])}</p>`:""}${!o.done&&o.t?'<p class="fb ko">Ce n\'est pas ça : vérifie ton calcul.</p>':""}</div>`; });
+  h+=`</div><div class="bas"><button class="btn plein" id="bVerif">Vérifier mes réponses</button><span id="msgDD" class="fb"></span></div><p class="legende">Écris seulement le nombre (ex. : 13,80). Arrondis au centime quand c'est un prix.</p>`;
+  $("#zone").innerHTML=h;
+  $("#bVerif").onclick=()=>{ let faux=0, n=0;
+    L.items.forEach(c=>{ const o=itm(L.id,c[0]); if(o.done) return; const v=$("#f_"+c[0]).value; o.v=v; if(!v.trim()) return; n++;
+      const ok=Math.abs(nombre(v)-c[2])<0.011; if(!ok){ o.faux=o.faux||[]; o.faux.push(v.trim()); } valide(L.id,c[0],ok); if(!ok) faux++; });
+    save(); const y=window.scrollY; render(); window.scrollTo({top:y});
+    $("#msgDD").className=faux||!n?"fb ko":"fb ok";
+    $("#msgDD").textContent = !n?"Écris au moins une réponse.":(faux?`${faux} réponse(s) à corriger. Réessaie.`:"Réponses vérifiées !"); };
+}
+
+/* ---------------------------------------------------------------- étiquette */
+function rEtiq(L){
+  let h=`<div class="fiche"><b>Fiche produit</b><ul>${L.fiche.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="etiq">`;
+  L.champs.forEach(c=>{ const o=itm(L.id,c[0]); const cls=o.done?(o.ok?"bon":"cor"):(o.t?"ko":"");
+    h+=`<div class="${c[2]}"><label for="f_${c[0]}">${esc(c[1])}</label><input id="f_${c[0]}" data-c="${c[0]}" class="${cls}" value="${esc(o.done&&!o.ok?c[4]:(o.v||""))}" ${o.done?"disabled":""}><span class="essais">${o.done?(o.ok?"Réussi":"Correction après 3 essais"):"Essai "+(o.t+1)+" sur 3"}</span></div>`; });
+  h+=`<div class="cb"><span>|||| ||| |||| || ||||</span><span>Épicerie des Minimes</span></div></div><div class="bas"><button class="btn plein" id="bVerif">Vérifier</button><span id="msgDD" class="fb"></span></div>`;
+  $("#zone").innerHTML=h;
+  $("#bVerif").onclick=()=>{ let faux=0, vide=false;
+    L.champs.forEach(c=>{ const o=itm(L.id,c[0]); if(o.done) return; const v=$("#f_"+c[0]).value; o.v=v; if(!v.trim()){vide=true;return;}
+      const ok=c[3](norm(v)); if(!ok){ o.faux=o.faux||[]; o.faux.push(v.trim()); } valide(L.id,c[0],ok); if(!ok) faux++; });
+    save(); render(); $("#msgDD").className=faux||vide?"fb ko":"fb ok";
+    $("#msgDD").textContent = vide?"Remplis toutes les cases.":(faux?`${faux} case(s) à corriger. Réessaie.`:"Bravo, l'étiquette est vérifiée !"); };
+}
+
+/* ---------------------------------------------------------------- résultats élève */
+function libCible(L,t){ if(t==null) return "(vide)";
+  if(L.type==="plan"){ const c=L.chips.find(k=>k[0]===t); return c?"case « "+c[1]+" »":t; }
+  if(L.type==="niveaux"){ const n=L.niveaux.find(k=>k[0]===t); return n?n[1]:t; }
+  if(L.type==="tri"){ const b=L.bins.find(k=>k[0]===t); return b?b[1]:t; }
+  if(L.type==="ordre") return "position "+String(t).slice(1);
+  return String(t); }
+function bonneDe(L,id){
+  if(L.type==="qcm"){ const q=L.items[+id.slice(1)]; return q[1][q[2]]; }
+  if(L.type==="calcul"){ const c=L.items.find(k=>k[0]===id); return vir(c[2])+" "+c[3]; }
+  if(L.type==="etiquette") return L.champs.find(k=>k[0]===id)[4];
+  const c=L.chips.find(k=>k[0]===id);
+  if(L.type==="plan") return "case « "+c[1]+" »";
+  return libCible(L,answerOf(L,c)); }
+function questionDe(L,id){
+  if(L.type==="qcm") return L.items[+id.slice(1)][0];
+  if(L.type==="calcul") return L.items.find(k=>k[0]===id)[1];
+  if(L.type==="etiquette") return "Étiquette : "+L.champs.find(k=>k[0]===id)[1];
+  const c=L.chips.find(k=>k[0]===id);
+  return ({plan:"Placer sur le plan : ",niveaux:"Placer au bon niveau : ",tri:"Classer : ",ordre:"Remettre dans l'ordre : "}[L.type]||"")+c[1]; }
+function erreursDe(){ const out=[];
+  LEVELS.forEach(L=>ids(L).forEach(id=>{ const o=(S.it[L.id]||{})[id]; if(!o||!o.t) return; if(o.ok&&o.t===1) return;
+    const faux=(o.faux||[]).map(f=>L.type==="qcm"?L.items[+id.slice(1)][1][f]:libCible(L,f));
+    out.push({onglet:L.tab, question:questionDe(L,id), essais:o.t,
+      resultat:o.done?(o.ok?"Réussi au "+o.t+"e essai":"Raté après 3 essais"):"En cours ("+o.t+" essai"+(o.t>1?"s":"")+")",
+      fausses:faux.join(" | "), bonne:o.done?bonneDe(L,id):"(pas encore terminé)"}); }));
+  return out; }
+function resume(){ let n=0,s=0,rates=0,apres=0;
+  LEVELS.forEach(L=>ids(L).forEach(id=>{ n++; const o=(S.it[L.id]||{})[id]; if(o&&o.done){ if(o.ok){ s+=COEF[o.t-1]; if(o.t>1) apres++; } else rates++; } }));
+  return {note:noteG(), global:Math.round(100*s/n), termines:LEVELS.filter(L=>score(L).fait===score(L).n).length, rates, apresErreur:apres,
+    duree:Math.round((S.sec||0)/60), pc:LEVELS.map(L=>score(L).pc)}; }
+async function api(o){
+  const c=new AbortController(), t=setTimeout(()=>c.abort(),25000);
+  try{ const r=await fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({app:APP},o)),signal:c.signal}); return await r.json(); }
+  finally{ clearTimeout(t); } }
+let tEnvoi=null, enCours=false, aRenvoyer=false;
+function etatEnvoi(t,cl){ const e=$("#etatEnvoi"); if(e){ e.textContent=t; e.className="envoi "+(cl||""); } }
+function planifierEnvoi(){ clearTimeout(tEnvoi); tEnvoi=setTimeout(envoyer,3000); }
+async function envoyer(){
+  if(!S) return false; if(enCours){ aRenvoyer=true; return false; }
+  enCours=true; etatEnvoi("Envoi…");
+  let ok=false;
+  try{ const r=await api({action:"enregistrer",prenom:S.prenom,initiale:S.initiale,resume:resume(),erreurs:erreursDe()}); ok=!!(r&&r.ok); }catch(e){ ok=false; }
+  enCours=false;
+  etatEnvoi(ok?"✔ Résultats envoyés":"⚠ Pas de connexion : nouvel essai bientôt", ok?"ok":"ko");
+  if(!ok){ clearTimeout(tEnvoi); tEnvoi=setTimeout(envoyer,15000); }
+  if(aRenvoyer){ aRenvoyer=false; planifierEnvoi(); }
+  return ok; }
+$("#bEnvoyer").onclick=async ()=>{
+  const r=resume(), tout=LEVELS.every(L=>score(L).fait===score(L).n);
+  let h=`<div class="carte res"><h2>Mes résultats</h2>${tout?"":'<p class="fb ko">Tu n\'as pas encore tout terminé. Tes résultats sont envoyés quand même, et ils se mettront à jour si tu continues.</p>'}
+  <table><tr><th>Onglet</th><th>Réussite</th><th>Points</th><th>Terminé</th></tr>${LEVELS.map((L,k)=>`<tr><td>${esc(L.tab)} · ${esc(L.titre.replace(/^\d+ · /,""))}</td><td><b>${r.pc[k]} %</b></td><td>${vir(ptsL(L))} / ${vir(L.pts)}</td><td>${score(L).fait}/${score(L).n}</td></tr>`).join("")}
+  <tr><td><b>Note globale</b></td><td colspan="3"><b>${vir(r.note)} / 20</b> · temps passé : ${r.duree} min</td></tr></table>
+  <p id="msgEnvoi" class="fb">Envoi de tes résultats à ta professeure…</p>
+  <div class="bas"><button class="btn" id="bRenvoyer">Renvoyer mes résultats</button><button class="btn" id="bRetour">Revenir aux activités</button></div></div>`;
+  $("#main").innerHTML=h; window.scrollTo({top:0});
+  const go=async ()=>{ $("#msgEnvoi").className="fb"; $("#msgEnvoi").textContent="Envoi en cours…"; const ok=await envoyer();
+    $("#msgEnvoi").className=ok?"fb ok":"fb ko"; $("#msgEnvoi").textContent=ok?"✔ Tes résultats sont bien arrivés chez ta professeure.":"⚠ L'envoi n'a pas marché. Vérifie la connexion puis clique sur « Renvoyer mes résultats »."; };
+  $("#bRenvoyer").onclick=go; $("#bRetour").onclick=render; go();
+};
+
+/* ---------------------------------------------------------------- chrono (temps actif) */
+let tChrono=null;
+function afficheChrono(){ const m=Math.floor((S.sec||0)/60); $("#chrono").textContent="⏱ "+(m>=60?Math.floor(m/60)+" h "+String(m%60).padStart(2,"0"):m+" min"); }
+function demarrerChrono(){ clearInterval(tChrono); afficheChrono(); tChrono=setInterval(()=>{ if(document.visibilityState==="visible" && S){ S.sec=(S.sec||0)+1; if(S.sec%15===0) save(); if(S.sec%60===0) afficheChrono(); } },1000); }
+
+/* ---------------------------------------------------------------- démarrage élève */
+(function(){ const l=load("s5eval_last"); if(l){ $("#prenom").value=l.p||""; $("#initiale").value=l.i||""; } })();
+$("#bCommencer").onclick=()=>{ const p=$("#prenom").value.trim(), i=$("#initiale").value.trim().toUpperCase();
+  if(!p){ $("#prenom").focus(); return; }
+  S=nouvelEtat(p,i); const old=load(key()); if(old&&old.it) S=old;
+  $("#who").textContent=p+(i?" "+i+".":""); demarrerChrono(); $("#pAccueil").classList.add("hidden"); $("#pAppli").classList.remove("hidden"); save(); render(); };
+
+/* ---------------------------------------------------------------- espace professeur */
+let PR=null, tProf=null;
+$("#bProfA").onclick=()=>{ $("#pAccueil").classList.add("hidden"); $("#pProf").classList.remove("hidden"); $("#codeProf").value=""; $("#codeProf").focus(); };
+$("#bProfRetour").onclick=()=>{ $("#pProf").classList.add("hidden"); $("#pAccueil").classList.remove("hidden"); };
+async function chargerProf(code,muet){
+  if(!muet){ $("#profErr").className="fb"; $("#profErr").textContent="Vérification…"; }
+  let r=null; try{ r=await api({action:"prof",code}); }catch(e){}
+  if(!r||!r.ok){ if(!muet){ $("#profErr").className="fb ko"; $("#profErr").textContent=(r&&r.code===false)?"Code incorrect.":"Le tableau des résultats ne répond pas. Réessaie."; } return; }
+  PR={code, el:r.eleves, er:r.erreurs, url:r.url, t:new Date()};
+  $("#profLogin").classList.add("hidden"); $("#profZone").classList.remove("hidden"); $("#profErr").textContent="";
+  $("#lienSheet").href=PR.url; tableProf();
+  if(!tProf) tProf=setInterval(()=>{ if(PR&&document.visibilityState==="visible") chargerProf(PR.code,true); },20000); }
+function profOk(){ const v=$("#codeProf").value; $("#codeProf").value=""; chargerProf(v,false); }
+$("#bProfOk").onclick=profOk; $("#codeProf").addEventListener("keydown",e=>{ if(e.key==="Enter") profOk(); });
+$("#bActu").onclick=()=>PR&&chargerProf(PR.code,true);
+$("#bProfQuitter").onclick=()=>{ PR=null; clearInterval(tProf); tProf=null; $("#profZone").classList.add("hidden"); $("#profLogin").classList.remove("hidden"); $("#pProf").classList.add("hidden"); $("#pAccueil").classList.remove("hidden"); };
+const ouvert={};
+function tableProf(){ const L0=PR.el.slice().sort((a,b)=>(a.prenom+a.initiale).localeCompare(b.prenom+b.initiale,"fr"));
+  $("#profMsg").textContent=`${L0.length} élève(s) · mis à jour à ${PR.t.toLocaleTimeString("fr-FR")} (actualisation automatique toutes les 20 secondes)`;
+  if(!L0.length){ $("#profTable").innerHTML='<p class="legende">Aucun résultat pour l\'instant.</p>'; return; }
+  let h=`<table><tr><th>Élève</th><th>Note /20</th><th>Réussite</th><th>Onglets finis</th><th>Ratées</th><th>Durée</th>${LEVELS.map(L=>`<th title="${esc(L.titre)}">${esc(L.tab)}</th>`).join("")}<th>Erreurs</th></tr>`;
+  L0.forEach(o=>{ const k=(o.prenom+"|"+o.initiale).toLowerCase(), er=PR.er.filter(e=>(e.prenom+"|"+e.initiale).toLowerCase()===k);
+    h+=`<tr><td><b>${esc(o.prenom)} ${esc(o.initiale||"")}</b></td><td><b>${esc(vir(+o.note))}</b></td><td>${esc(o.global)} %</td><td>${esc(o.termines)} / ${LEVELS.length}</td><td>${esc(o.rates)}</td><td>${esc(o.duree)} min</td>${o.pc.map(x=>`<td>${esc(x)} %</td>`).join("")}<td><button class="btn" data-k="${esc(k)}" style="padding:4px 10px">${ouvert[k]?"Fermer":"Voir ("+er.length+")"}</button></td></tr>`;
+    if(ouvert[k]) h+=`<tr><td colspan="${LEVELS.length+7}">${er.length?`<table><tr><th>Onglet</th><th>Question</th><th>Essais</th><th>Résultat</th><th>Réponses fausses</th><th>Bonne réponse</th></tr>${er.map(e=>`<tr><td>${esc(e.onglet)}</td><td>${esc(e.question)}</td><td>${esc(e.essais)}</td><td>${esc(e.resultat)}</td><td>${esc(e.fausses)}</td><td>${esc(e.bonne)}</td></tr>`).join("")}</table>`:"Aucune erreur."}</td></tr>`; });
+  $("#profTable").innerHTML=h+"</table>";
+  $("#profTable").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{ ouvert[b.dataset.k]=!ouvert[b.dataset.k]; tableProf(); }); }
+$("#bCsv").onclick=()=>{ if(!PR) return; const sep=";";
+  let csv=["Prénom","Initiale","Note /20","Réussite (%)","Onglets terminés","Questions ratées","Durée (min)",...LEVELS.map(L=>L.tab+" (%)")].join(sep)+"\n";
+  PR.el.forEach(o=>{ csv+=[o.prenom,o.initiale,String(o.note).replace(".",","),o.global,o.termines,o.rates,o.duree,...o.pc].map(x=>`"${String(x).replace(/"/g,'""')}"`).join(sep)+"\n"; });
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"})); a.download="S5_evaluation_resultats_1MCV.csv"; document.body.appendChild(a); a.click(); a.remove(); };
+</script>
+</body>
+</html>
